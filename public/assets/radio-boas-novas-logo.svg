@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Rádio Boas Novas 96.3 FM - Grupo Amazônia Rádio e Televisão">
+  <defs>
+    <radialGradient id="bnSwooshGrad" cx="32%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#6BF2FF" />
+      <stop offset="28%" stop-color="#0EA5FF" />
+      <stop offset="70%" stop-color="#0055EE" />
+      <stop offset="100%" stop-color="#002CA8" />
+    </radialGradient>
+    <linearGradient id="bnTabGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0070FF" />
+      <stop offset="100%" stop-color="#0044D4" />
+    </linearGradient>
+    <linearGradient id="amazonLeafGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9BE12C" />
+      <stop offset="55%" stop-color="#68C81A" />
+      <stop offset="100%" stop-color="#3E9B11" />
+    </linearGradient>
+    <filter id="bnGlow" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur stdDeviation="4" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- Circular black badge -->
+  <circle cx="256" cy="256" r="250" fill="#000000" />
+
+  <!-- Top blue arched tab: 96.3 FM -->
+  <g transform="translate(308, 108) rotate(12)">
+    <path
+      d="M -118,-36 C -48,-52 46,-46 112,-24 C 126,-19 132,-6 126,8 L 108,44 C 102,54 90,56 76,52 L -116,18 C -128,15 -132,3 -129,-12 L -126,-24 C -124,-31 -122,-35 -118,-36 Z"
+      fill="url(#bnTabGrad)"
+    />
+    <text
+      x="2"
+      y="4"
+      text-anchor="middle"
+      fill="#FFFFFF"
+      font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif"
+      font-weight="800"
+      font-size="40"
+      letter-spacing="-0.5"
+    >96.3 FM</text>
+  </g>
+
+  <!-- Main glowing blue swoosh -->
+  <g filter="url(#bnGlow)">
+    <path
+      d="M 52,216 C 84,148 164,116 254,118 C 344,120 412,150 422,192 C 429,220 400,245 344,252 C 268,261 142,248 52,216 Z"
+      fill="url(#bnSwooshGrad)"
+    />
+    <!-- Subtle inner top highlight -->
+    <path
+      d="M 62,210 C 96,150 172,123 252,125 C 325,127 386,150 408,180 C 378,152 318,134 246,133 C 166,132 102,158 62,210 Z"
+      fill="#9EF8FF"
+      opacity="0.55"
+    />
+  </g>
+
+  <!-- Text inside swoosh: boas / novas -->
+  <text
+    x="240"
+    y="174"
+    text-anchor="middle"
+    fill="#FFFFFF"
+    font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif"
+    font-weight="800"
+    font-size="48"
+    letter-spacing="-1"
+  >boas</text>
+  <text
+    x="244"
+    y="220"
+    text-anchor="middle"
+    fill="#FFFFFF"
+    font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif"
+    font-weight="800"
+    font-size="48"
+    letter-spacing="-1"
+  >novas</text>
+
+  <!-- Lower brand block: GRUPO Amazônia RÁDIO E TELEVISÃO -->
+  <g transform="translate(0, 6)">
+    <text
+      x="164"
+      y="334"
+      text-anchor="middle"
+      fill="#FFFFFF"
+      font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif"
+      font-weight="700"
+      font-size="21"
+      letter-spacing="1.2"
+    >GRUPO</text>
+
+    <!-- Green leaf accent beside/forming the A -->
+    <g transform="translate(36, 336)">
+      <!-- Leaf stem -->
+      <path d="M 10,8 L 2,0" stroke="#7ED321" stroke-width="4" stroke-linecap="round" />
+      <!-- Leaf body -->
+      <path
+        d="M 10,8 C 32,2 56,14 60,38 C 62,48 56,56 44,58 C 20,60 6,36 10,8 Z"
+        fill="url(#amazonLeafGrad)"
+      />
+      <!-- Leaf midrib -->
+      <path d="M 12,11 Q 32,30 50,52" fill="none" stroke="#367E0D" stroke-width="2.2" opacity="0.55" />
+    </g>
+
+    <!-- Main wordmark: Amazônia -->
+    <text
+      x="266"
+      y="392"
+      text-anchor="middle"
+      fill="#FFFFFF"
+      font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif"
+      font-weight="800"
+      font-size="72"
+      letter-spacing="-1.5"
+    >Amazônia</text>
+
+    <!-- Subtitle: RÁDIO E TELEVISÃO -->
+    <text
+      x="430"
+      y="418"
+      text-anchor="end"
+      fill="#FFFFFF"
+      font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif"
+      font-weight="600"
+      font-size="13.5"
+      letter-spacing="0.8"
+    >RÁDIO E TELEVISÃO</text>
+  </g>
+</svg>

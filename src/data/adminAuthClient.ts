@@ -406,7 +406,7 @@ export async function fetchAdminUsers(params?: {
 export async function createAdminUser(input: {
   nome: string;
   email: string;
-  password: string;
+  password?: string;
   role: AdminRole;
   status: UserStatus;
 }): Promise<AdminUser> {

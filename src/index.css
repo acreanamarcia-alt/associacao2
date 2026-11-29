@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 @import "./styles/christmasTheme.css";
 
 @theme {
@@ -14,6 +15,11 @@
     color: #1c1917;
   }
 
+  html.dark {
+    background-color: #0a100e;
+    color: #f3f4f6;
+  }
+
   h1,
   h2,
   h3,
@@ -26,9 +32,60 @@
     outline: 2px solid #14532d;
     outline-offset: 2px;
   }
+
+  html.dark :focus-visible {
+    outline-color: #e5c158;
+  }
+}
+
+@keyframes ebookShimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.ebook-skeleton {
+  position: relative;
+  overflow: hidden;
+  background-color: #eae4d8;
+}
+
+.ebook-skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.58) 50%,
+    transparent 100%
+  );
+  animation: ebookShimmer 1.55s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+html.dark .ebook-skeleton {
+  background-color: #1c2b25;
+}
+
+html.dark .ebook-skeleton::after {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.08) 50%,
+    transparent 100%
+  );
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .ebook-skeleton::after {
+    animation: none !important;
+    display: none;
+  }
+
   *,
   *::before,
   *::after {

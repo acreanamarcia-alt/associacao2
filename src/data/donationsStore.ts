@@ -92,8 +92,8 @@ export const PIX_INFO = {
   beneficiary: 'Associação Recanto Social Bom Pastor',
   city: 'Plácido de Castro - AC',
   bankLabel: 'Conta Institucional OSC · Projeto Sopão',
-  pickupWhatsappDigits: '556899587200',
-  pickupWhatsappDisplay: '+55 68 9958-7200',
+  pickupWhatsappDigits: '556892838136',
+  pickupWhatsappDisplay: '+55 68 9283-8136',
 };
 
 export const INITIAL_PRODUCTS: DonationProductItem[] = [

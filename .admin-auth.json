@@ -1,4 +1,17 @@
 {
   "sessionSecret": "d633e5c1d9d1b34f2561429ee4d4cb415ecf0487f12d62fa3e8a130cc87773a5",
-  "users": []
+  "users": [
+    {
+      "id": "usr-admin-root",
+      "nome": "Diretoria · Projeto Sopão",
+      "email": "pastorac@gmail.com",
+      "role": "admin",
+      "status": "ativo",
+      "passwordHash": "a1e79100b172eaa798c413fcbdc162cd:76c8802217b45499c3392fe66cb087ccd977584518b6354c9df3d110b128aff5f666fe8e59c40c38c7673bc4e2e3fd57f994d87f8c8c7864589f1fb9bfd9c8b7",
+      "isDefaultPassword": false,
+      "createdAt": "2026-11-24T01:04:42.881Z",
+      "updatedAt": "2026-11-24T01:04:42.881Z",
+      "lastLoginAt": "2026-11-24T01:04:42.881Z"
+    }
+  ]
 }

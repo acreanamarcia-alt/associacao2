@@ -56,7 +56,7 @@ export const OFFICIAL_ASSETS = {
   logo: '/assets/aistudio/IMG_ad5ccc9b-22cd-4a93-8ada-0735a5091c06_c37db6af.jpg',
   ebookPdf:
     '/assets/aistudio/E-book_Hist_rico_-_Associa__o_Recanto_Social_Bom_Pastor__1__6c01c77d_6c01c77d.pdf',
-  headquartersMapImage: '/src/assets/images/mapa_sede_placido_1794899018005.jpg',
+  headquartersMapImage: '/src/assets/images/mapa_sede_placido_1794899018005.webp',
   leadershipInAction: '/assets/aistudio/IMG-20261117-WA0037_b0fa6372.jpg',
 };
 
@@ -79,9 +79,10 @@ export const INSTITUTION_PROFILE = {
     'Rua Zuila Ferreira de Freitas, nº 933, Bairro Olaria, Plácido de Castro - AC, CEP 69928-000',
   googleMapsUrl:
     'https://www.google.com/maps/search/?api=1&query=Rua+Zuila+Ferreira+de+Freitas+933+Bairro+Olaria+Placido+de+Castro+AC+69928-000',
-  phoneDisplay: '(68) 99958-7200',
+  phoneDisplay: '+55 68 9283-8136',
   pixPhoneDisplay: '+55 68 9958-7200',
-  whatsappDigits: '5568999587200',
+  whatsappDigits: '556892838136',
+  whatsappDisplay: '+55 68 9283-8136',
   stateLaw: 'Lei Ordinária nº 3.809, de 22 de novembro de 2021',
   stateLawShort: 'Lei Estadual nº 3.809/2021',
   fomento: 'Termo de Fomento nº 25 · SEASDH (R$ 100.000,00)',

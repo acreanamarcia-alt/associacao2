@@ -15,6 +15,7 @@ import {
   DonationRecord,
   MonthlyDonorRecord,
 } from '../data/donationsStore';
+import { useTheme } from '../theme/ThemeContext';
 
 interface MonthlyDonationsChartProps {
   donations: DonationRecord[];
@@ -85,6 +86,7 @@ export function MonthlyDonationsChart({
   monthlyDonors,
   onNavigateTab,
 }: MonthlyDonationsChartProps) {
+  const { isDark } = useTheme();
   const currentYear = new Date().getFullYear();
 
   const availableYears = useMemo(() => {
@@ -200,21 +202,29 @@ export function MonthlyDonationsChart({
   const avgMonthlyBRL =
     activeMonthsCount > 0 ? yearTotalBRL / activeMonthsCount : 0;
 
+  const emeraldLineColor = isDark ? '#6EE7B7' : '#14532D';
+  const goldLineColor = isDark ? '#E5C158' : '#D97706';
+  const blueLineColor = isDark ? '#38BDF8' : '#0284C7';
+  const gridColor = isDark ? '#1E332B' : '#E2E8F0';
+  const axisColor = isDark ? '#94A3B8' : '#64748B';
+  const axisLineColor = isDark ? '#2D4A3E' : '#CBD5E1';
+  const activeDotStroke = isDark ? '#131F1B' : '#FFFFFF';
+
   return (
-    <div className="rounded-lg border border-slate-200 bg-white p-6 xl:col-span-12">
+    <div className="rounded-lg border border-slate-200 bg-white p-6 dark:border-[#D4AF37]/25 dark:bg-[#131F1B] xl:col-span-12">
       {/* Cabeçalho e filtro de ano */}
-      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-slate-100 pb-5">
+      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-slate-100 pb-5 dark:border-[#D4AF37]/15">
         <div>
           <div className="flex items-center gap-2">
-            <TrendingUp className="h-4 w-4 text-[#14532D]" aria-hidden="true" />
-            <p className="text-xs font-semibold uppercase tracking-widest text-[#14532D]">
+            <TrendingUp className="h-4 w-4 text-[#14532D] dark:text-[#E5C158]" aria-hidden="true" />
+            <p className="text-xs font-semibold uppercase tracking-widest text-[#14532D] dark:text-[#E5C158]">
               Análise de Crescimento · Evolução Anual ({activeYear})
             </p>
           </div>
-          <h2 className="mt-1 font-serif text-lg font-semibold text-slate-900">
+          <h2 className="mt-1 font-serif text-lg font-semibold text-slate-900 dark:text-[#F3F4F6]">
             Evolução das Doações Mensais ao Longo do Ano
           </h2>
-          <p className="mt-1 text-xs text-slate-500">
+          <p className="mt-1 text-xs text-slate-500 dark:text-[#94A3B8]">
             Acompanhamento mês a mês das receitas confirmadas, recorrência PIX mensal e valores
             em conferência.
           </p>
@@ -223,7 +233,7 @@ export function MonthlyDonationsChart({
         <div className="flex flex-wrap items-center gap-2.5">
           <label
             htmlFor="chart-year-select"
-            className="text-xs font-medium text-slate-600"
+            className="text-xs font-medium text-slate-600 dark:text-[#CBD5E1]"
           >
             Ano de referência:
           </label>
@@ -231,7 +241,7 @@ export function MonthlyDonationsChart({
             id="chart-year-select"
             value={activeYear}
             onChange={(e) => setSelectedYear(Number(e.target.value))}
-            className="min-h-[36px] rounded-md border border-slate-300 bg-white px-3 text-xs font-semibold text-slate-800 tabular-nums focus:border-[#14532D] focus:outline-none"
+            className="min-h-[36px] rounded-md border border-slate-300 bg-white px-3 text-xs font-semibold text-slate-800 tabular-nums focus:border-[#14532D] focus:outline-none dark:border-[#D4AF37]/30 dark:bg-[#0A100E] dark:text-[#F3F4F6]"
           >
             {availableYears.map((y) => (
               <option key={y} value={y}>
@@ -243,39 +253,39 @@ export function MonthlyDonationsChart({
       </div>
 
       {/* Linha de métricas consolidadas do gráfico */}
-      <div className="mt-5 grid grid-cols-1 gap-4 border-b border-slate-100 pb-5 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mt-5 grid grid-cols-1 gap-4 border-b border-slate-100 pb-5 dark:border-[#D4AF37]/15 sm:grid-cols-2 lg:grid-cols-4">
         <div>
-          <p className="text-[11px] font-medium uppercase tracking-wider text-slate-500">
+          <p className="text-[11px] font-medium uppercase tracking-wider text-slate-500 dark:text-[#94A3B8]">
             Total Recebido em {activeYear}
           </p>
-          <p className="mt-1 font-mono text-xl font-semibold tabular-nums text-[#14532D]">
+          <p className="mt-1 font-mono text-xl font-semibold tabular-nums text-[#14532D] dark:text-[#6EE7B7]">
             {formatBRL(yearTotalBRL)}
           </p>
-          <p className="mt-0.5 text-[11px] text-slate-500 tabular-nums">
+          <p className="mt-0.5 text-[11px] text-slate-500 tabular-nums dark:text-[#94A3B8]">
             {activeMonthsCount} {activeMonthsCount === 1 ? 'mês com entrada' : 'meses com entradas'}
           </p>
         </div>
 
         <div>
-          <p className="text-[11px] font-medium uppercase tracking-wider text-slate-500">
+          <p className="text-[11px] font-medium uppercase tracking-wider text-slate-500 dark:text-[#94A3B8]">
             PIX Mensal Liquidado ({activeYear})
           </p>
-          <p className="mt-1 font-mono text-xl font-semibold tabular-nums text-[#D97706]">
+          <p className="mt-1 font-mono text-xl font-semibold tabular-nums text-[#D97706] dark:text-[#E5C158]">
             {formatBRL(yearMonthlyBRL)}
           </p>
-          <p className="mt-0.5 text-[11px] text-slate-500 tabular-nums">
+          <p className="mt-0.5 text-[11px] text-slate-500 tabular-nums dark:text-[#94A3B8]">
             Projeção ativa atual: {formatBRL(activeMonthlyProjection)}/mês
           </p>
         </div>
 
         <div>
-          <p className="text-[11px] font-medium uppercase tracking-wider text-slate-500">
+          <p className="text-[11px] font-medium uppercase tracking-wider text-slate-500 dark:text-[#94A3B8]">
             Média por Mês Ativo
           </p>
-          <p className="mt-1 font-mono text-xl font-semibold tabular-nums text-slate-900">
+          <p className="mt-1 font-mono text-xl font-semibold tabular-nums text-slate-900 dark:text-[#F3F4F6]">
             {formatBRL(avgMonthlyBRL)}
           </p>
-          <p className="mt-0.5 text-[11px] text-slate-500">
+          <p className="mt-0.5 text-[11px] text-slate-500 dark:text-[#94A3B8]">
             {bestMonth && bestMonth.totalRecebidoBRL > 0
               ? `Pico em ${bestMonth.monthLabel}: ${formatBRL(bestMonth.totalRecebidoBRL)}`
               : 'Sem pico registrado no ano'}
@@ -283,23 +293,23 @@ export function MonthlyDonationsChart({
         </div>
 
         <div>
-          <p className="text-[11px] font-medium uppercase tracking-wider text-slate-500">
+          <p className="text-[11px] font-medium uppercase tracking-wider text-slate-500 dark:text-[#94A3B8]">
             Variação Recente
           </p>
           <p
             className={`mt-1 font-mono text-xl font-semibold tabular-nums ${
               growthPct === null
-                ? 'text-slate-600'
+                ? 'text-slate-600 dark:text-[#94A3B8]'
                 : growthPct >= 0
-                  ? 'text-[#16A34A]'
-                  : 'text-[#DC2626]'
+                  ? 'text-[#16A34A] dark:text-[#6EE7B7]'
+                  : 'text-[#DC2626] dark:text-[#FCA5A5]'
             }`}
           >
             {growthPct === null
               ? '—'
               : `${growthPct >= 0 ? '+' : ''}${growthPct.toFixed(1).replace('.', ',')}%`}
           </p>
-          <p className="mt-0.5 text-[11px] text-slate-500">
+          <p className="mt-0.5 text-[11px] text-slate-500 dark:text-[#94A3B8]">
             Comparativo entre os 2 últimos meses com movimento
           </p>
         </div>
@@ -309,7 +319,7 @@ export function MonthlyDonationsChart({
       <div className="mt-6">
         {yearTotalBRL === 0 &&
           chartData.every((p) => p.emConferenciaBRL === 0) && (
-            <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-md border border-slate-200 bg-slate-50 px-4 py-3 text-xs text-slate-600">
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-md border border-slate-200 bg-slate-50 px-4 py-3 text-xs text-slate-600 dark:border-[#D4AF37]/20 dark:bg-[#0A100E] dark:text-[#CBD5E1]">
               <span>
                 Os valores financeiros de {activeYear} estão zerados (R$ 0,00). A curva será
                 traçada automaticamente conforme doações ou lançamentos forem confirmados.
@@ -319,14 +329,14 @@ export function MonthlyDonationsChart({
                   <button
                     type="button"
                     onClick={() => onNavigateTab('receipts')}
-                    className="cursor-pointer rounded bg-[#14532D] px-3 py-1.5 text-[11px] font-semibold text-white hover:bg-[#0F3F22]"
+                    className="cursor-pointer rounded bg-[#14532D] px-3 py-1.5 text-[11px] font-semibold text-white hover:bg-[#0F3F22] dark:bg-[#1B4332] dark:hover:bg-[#2D6A4F]"
                   >
                     Registrar Doação
                   </button>
                   <button
                     type="button"
                     onClick={() => onNavigateTab('monthly-donors')}
-                    className="cursor-pointer rounded border border-slate-300 bg-white px-3 py-1.5 text-[11px] font-semibold text-slate-700 hover:bg-slate-100"
+                    className="cursor-pointer rounded border border-slate-300 bg-white px-3 py-1.5 text-[11px] font-semibold text-slate-700 hover:bg-slate-100 dark:border-[#D4AF37]/25 dark:bg-[#131F1B] dark:text-[#F3F4F6] dark:hover:bg-[#1B2C26]"
                   >
                     Doadores Mensais
                   </button>
@@ -341,16 +351,16 @@ export function MonthlyDonationsChart({
               data={chartData}
               margin={{ top: 12, right: 18, left: 6, bottom: 4 }}
             >
-              <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" vertical={false} />
+              <CartesianGrid strokeDasharray="3 3" stroke={gridColor} vertical={false} />
               <XAxis
                 dataKey="monthLabel"
-                tick={{ fill: '#64748B', fontSize: 12 }}
-                axisLine={{ stroke: '#CBD5E1' }}
+                tick={{ fill: axisColor, fontSize: 12 }}
+                axisLine={{ stroke: axisLineColor }}
                 tickLine={false}
               />
               <YAxis
                 tickFormatter={formatAxisBRL}
-                tick={{ fill: '#64748B', fontSize: 11 }}
+                tick={{ fill: axisColor, fontSize: 11 }}
                 axisLine={false}
                 tickLine={false}
                 width={70}
@@ -361,30 +371,30 @@ export function MonthlyDonationsChart({
                   const point = payload[0]?.payload as MonthlyChartPoint | undefined;
                   if (!point) return null;
                   return (
-                    <div className="rounded-lg border border-slate-200 bg-white p-3.5 text-xs shadow-md">
-                      <p className="font-serif text-sm font-semibold text-slate-900">
+                    <div className="rounded-lg border border-slate-200 bg-white p-3.5 text-xs shadow-md dark:border-[#D4AF37]/30 dark:bg-[#0F1815]">
+                      <p className="font-serif text-sm font-semibold text-slate-900 dark:text-[#F3F4F6]">
                         {point.monthFullName}
                       </p>
                       <div className="mt-2 space-y-1 font-mono tabular-nums">
-                        <p className="flex items-center justify-between gap-4 text-[#14532D]">
+                        <p className="flex items-center justify-between gap-4 text-[#14532D] dark:text-[#6EE7B7]">
                           <span>Total Recebido:</span>
                           <span className="font-semibold">
                             {formatBRL(point.totalRecebidoBRL)}
                           </span>
                         </p>
-                        <p className="flex items-center justify-between gap-4 text-[#D97706]">
+                        <p className="flex items-center justify-between gap-4 text-[#D97706] dark:text-[#E5C158]">
                           <span>PIX Mensal:</span>
                           <span className="font-semibold">
                             {formatBRL(point.doacoesMensaisBRL)}
                           </span>
                         </p>
-                        <p className="flex items-center justify-between gap-4 text-[#0284C7]">
+                        <p className="flex items-center justify-between gap-4 text-[#0284C7] dark:text-[#38BDF8]">
                           <span>Em Conferência:</span>
                           <span className="font-semibold">
                             {formatBRL(point.emConferenciaBRL)}
                           </span>
                         </p>
-                        <p className="border-t border-slate-100 pt-1 text-[11px] text-slate-500">
+                        <p className="border-t border-slate-100 pt-1 text-[11px] text-slate-500 dark:border-[#D4AF37]/15 dark:text-[#94A3B8]">
                           Registros no mês: {point.quantidadeDoacoes}
                         </p>
                       </div>
@@ -393,35 +403,35 @@ export function MonthlyDonationsChart({
                 }}
               />
               <Legend
-                wrapperStyle={{ fontSize: '12px', paddingTop: '10px' }}
+                wrapperStyle={{ fontSize: '12px', paddingTop: '10px', color: axisColor }}
               />
               <Line
                 type="monotone"
                 dataKey="totalRecebidoBRL"
                 name="Total Recebido (R$)"
-                stroke="#14532D"
+                stroke={emeraldLineColor}
                 strokeWidth={2.5}
-                dot={{ r: 3.5, fill: '#14532D', strokeWidth: 0 }}
-                activeDot={{ r: 6, fill: '#14532D', stroke: '#FFFFFF', strokeWidth: 2 }}
+                dot={{ r: 3.5, fill: emeraldLineColor, strokeWidth: 0 }}
+                activeDot={{ r: 6, fill: emeraldLineColor, stroke: activeDotStroke, strokeWidth: 2 }}
               />
               <Line
                 type="monotone"
                 dataKey="doacoesMensaisBRL"
                 name="Doações Mensais PIX (R$)"
-                stroke="#D97706"
+                stroke={goldLineColor}
                 strokeWidth={2}
-                dot={{ r: 3, fill: '#D97706', strokeWidth: 0 }}
-                activeDot={{ r: 5, fill: '#D97706', stroke: '#FFFFFF', strokeWidth: 2 }}
+                dot={{ r: 3, fill: goldLineColor, strokeWidth: 0 }}
+                activeDot={{ r: 5, fill: goldLineColor, stroke: activeDotStroke, strokeWidth: 2 }}
               />
               <Line
                 type="monotone"
                 dataKey="emConferenciaBRL"
                 name="Em Conferência / Pendente (R$)"
-                stroke="#0284C7"
+                stroke={blueLineColor}
                 strokeWidth={1.75}
                 strokeDasharray="5 4"
-                dot={{ r: 2.5, fill: '#0284C7', strokeWidth: 0 }}
-                activeDot={{ r: 5, fill: '#0284C7', stroke: '#FFFFFF', strokeWidth: 2 }}
+                dot={{ r: 2.5, fill: blueLineColor, strokeWidth: 0 }}
+                activeDot={{ r: 5, fill: blueLineColor, stroke: activeDotStroke, strokeWidth: 2 }}
               />
             </LineChart>
           </ResponsiveContainer>

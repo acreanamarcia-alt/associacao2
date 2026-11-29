@@ -357,21 +357,21 @@ export function PdfAudioReader({
   return (
     <div
       id="leitor-pdf-audio"
-      className={`rounded-xl border border-[#D6CEBE] bg-white ${
+      className={`rounded-xl border border-[#D6CEBE] bg-white dark:border-[#D4AF37]/25 dark:bg-[#131F1B] ${
         compact ? 'p-5 sm:p-6' : 'p-6 sm:p-8'
       }`}
     >
       {/* Cabeçalho e fontes de PDF */}
-      <div className="flex flex-col justify-between gap-5 border-b border-[#E2DDD3] pb-6 lg:flex-row lg:items-end">
+      <div className="flex flex-col justify-between gap-5 border-b border-[#E2DDD3] pb-6 dark:border-[#D4AF37]/20 lg:flex-row lg:items-end">
         <div className="max-w-2xl">
-          <p className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-widest text-[#14532D]">
+          <p className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-widest text-[#14532D] dark:text-[#E5C158]">
             <FileAudio className="h-3.5 w-3.5" aria-hidden="true" />
             <span>{t.pdfAudio.kicker}</span>
           </p>
-          <h3 className="mt-1.5 font-serif text-2xl font-semibold tracking-tight text-[#1C1917]">
+          <h3 className="mt-1.5 font-serif text-2xl font-semibold tracking-tight text-[#1C1917] dark:text-[#F3F4F6]">
             {t.pdfAudio.title}
           </h3>
-          <p className="mt-2 text-sm leading-relaxed text-[#44403C]">{t.pdfAudio.subtitle}</p>
+          <p className="mt-2 text-sm leading-relaxed text-[#44403C] dark:text-[#CBD5E1]">{t.pdfAudio.subtitle}</p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5 shrink-0">
@@ -379,7 +379,7 @@ export function PdfAudioReader({
             type="button"
             onClick={handleLoadOfficialPdf}
             disabled={extracting}
-            className="inline-flex min-h-[42px] cursor-pointer items-center gap-2 rounded-md bg-[#14532D] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#0F3F22] disabled:cursor-not-allowed disabled:opacity-60 whitespace-nowrap shrink-0"
+            className="inline-flex min-h-[42px] cursor-pointer items-center gap-2 rounded-md bg-[#14532D] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#0F3F22] disabled:cursor-not-allowed disabled:opacity-60 dark:bg-[#1B4332] dark:hover:bg-[#2D6A4F] whitespace-nowrap shrink-0"
           >
             <BookOpen className="h-4 w-4" aria-hidden="true" />
             <span>{t.pdfAudio.loadOfficialBtn}</span>
@@ -396,9 +396,9 @@ export function PdfAudioReader({
             type="button"
             onClick={() => fileInputRef.current?.click()}
             disabled={extracting}
-            className="inline-flex min-h-[42px] cursor-pointer items-center gap-2 rounded-md border border-[#D6CEBE] bg-[#FBF9F5] px-4 py-2 text-xs font-semibold text-[#1C1917] transition-colors hover:bg-[#EFEBE3] disabled:cursor-not-allowed disabled:opacity-60 whitespace-nowrap shrink-0"
+            className="inline-flex min-h-[42px] cursor-pointer items-center gap-2 rounded-md border border-[#D6CEBE] bg-[#FBF9F5] px-4 py-2 text-xs font-semibold text-[#1C1917] transition-colors hover:bg-[#EFEBE3] disabled:cursor-not-allowed disabled:opacity-60 dark:border-[#D4AF37]/25 dark:bg-[#0A100E] dark:text-[#F3F4F6] dark:hover:bg-[#1B2C26] whitespace-nowrap shrink-0"
           >
-            <Upload className="h-4 w-4 text-[#14532D]" aria-hidden="true" />
+            <Upload className="h-4 w-4 text-[#14532D] dark:text-[#6EE7B7]" aria-hidden="true" />
             <span>{t.pdfAudio.uploadPdfBtn}</span>
           </button>
         </div>
@@ -407,7 +407,7 @@ export function PdfAudioReader({
       {!speechSupported && (
         <div
           role="alert"
-          className="mt-5 rounded-lg border border-[#DC2626]/30 bg-[#FEF2F2] px-4 py-3 text-xs font-medium text-[#991B1B]"
+          className="mt-5 rounded-lg border border-[#DC2626]/30 bg-[#FEF2F2] px-4 py-3 text-xs font-medium text-[#991B1B] dark:border-[#FCA5A5]/30 dark:bg-[#450A0A]/50 dark:text-[#FCA5A5]"
         >
           {t.pdfAudio.noSpeechSupport}
         </div>
@@ -416,15 +416,15 @@ export function PdfAudioReader({
       {extractError && (
         <div
           role="alert"
-          className="mt-5 rounded-lg border border-[#DC2626]/30 bg-[#FEF2F2] px-4 py-3 text-xs font-medium text-[#991B1B]"
+          className="mt-5 rounded-lg border border-[#DC2626]/30 bg-[#FEF2F2] px-4 py-3 text-xs font-medium text-[#991B1B] dark:border-[#FCA5A5]/30 dark:bg-[#450A0A]/50 dark:text-[#FCA5A5]"
         >
           {extractError}
         </div>
       )}
 
       {extracting && (
-        <div className="mt-6 flex items-center justify-center gap-3 rounded-lg border border-[#E2DDD3] bg-[#FBF9F5] px-6 py-10 text-sm text-[#57534E]">
-          <Loader2 className="h-5 w-5 animate-spin text-[#14532D]" aria-hidden="true" />
+        <div className="mt-6 flex items-center justify-center gap-3 rounded-lg border border-[#E2DDD3] bg-[#FBF9F5] px-6 py-10 text-sm text-[#57534E] dark:border-[#D4AF37]/20 dark:bg-[#0A100E] dark:text-[#CBD5E1]">
+          <Loader2 className="h-5 w-5 animate-spin text-[#14532D] dark:text-[#6EE7B7]" aria-hidden="true" />
           <span>{t.pdfAudio.extracting}</span>
         </div>
       )}
@@ -433,13 +433,13 @@ export function PdfAudioReader({
       {!extracting && segments.length > 0 && (
         <div className="mt-6 space-y-5">
           {/* Barra de controles de reprodução */}
-          <div className="rounded-lg border border-[#D6CEBE] bg-[#FBF9F5] p-4 sm:p-5">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E2DDD3] pb-3.5 text-xs">
+          <div className="rounded-lg border border-[#D6CEBE] bg-[#FBF9F5] p-4 sm:p-5 dark:border-[#D4AF37]/20 dark:bg-[#0A100E]">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E2DDD3] pb-3.5 text-xs dark:border-[#D4AF37]/15">
               <div className="min-w-0">
-                <span className="text-[#78716C]">{t.pdfAudio.loadedDocLabel}: </span>
-                <span className="font-semibold text-[#1C1917]">{documentTitle}</span>
+                <span className="text-[#78716C] dark:text-[#94A3B8]">{t.pdfAudio.loadedDocLabel}: </span>
+                <span className="font-semibold text-[#1C1917] dark:text-[#F3F4F6]">{documentTitle}</span>
               </div>
-              <div className="font-mono tabular-nums text-[#57534E]">
+              <div className="font-mono tabular-nums text-[#57534E] dark:text-[#94A3B8]">
                 {t.pdfAudio.progressLabel}: {activeIndex + 1} / {segments.length} ·{' '}
                 {t.pdfAudio.pageLabel} {currentSegment?.pageNumber ?? 1} {t.pdfAudio.ofLabel}{' '}
                 {totalPages}
@@ -453,7 +453,7 @@ export function PdfAudioReader({
                   type="button"
                   onClick={handlePlayOrResume}
                   disabled={!speechSupported || speechStatus === 'playing'}
-                  className="inline-flex min-h-[40px] cursor-pointer items-center gap-2 rounded-md bg-[#14532D] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#0F3F22] disabled:cursor-not-allowed disabled:opacity-55 whitespace-nowrap shrink-0"
+                  className="inline-flex min-h-[40px] cursor-pointer items-center gap-2 rounded-md bg-[#14532D] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#0F3F22] disabled:cursor-not-allowed disabled:opacity-55 dark:bg-[#1B4332] dark:hover:bg-[#2D6A4F] whitespace-nowrap shrink-0"
                 >
                   <Play className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>
@@ -465,7 +465,7 @@ export function PdfAudioReader({
                   type="button"
                   onClick={handlePause}
                   disabled={!speechSupported || speechStatus !== 'playing'}
-                  className="inline-flex min-h-[40px] cursor-pointer items-center gap-2 rounded-md border border-[#D6CEBE] bg-white px-4 py-2 text-xs font-semibold text-[#1C1917] transition-colors hover:bg-[#EFEBE3] disabled:cursor-not-allowed disabled:opacity-50 whitespace-nowrap shrink-0"
+                  className="inline-flex min-h-[40px] cursor-pointer items-center gap-2 rounded-md border border-[#D6CEBE] bg-white px-4 py-2 text-xs font-semibold text-[#1C1917] transition-colors hover:bg-[#EFEBE3] disabled:cursor-not-allowed disabled:opacity-50 dark:border-[#D4AF37]/25 dark:bg-[#131F1B] dark:text-[#F3F4F6] dark:hover:bg-[#1B2C26] whitespace-nowrap shrink-0"
                 >
                   <Pause className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>{t.pdfAudio.pauseBtn}</span>
@@ -475,7 +475,7 @@ export function PdfAudioReader({
                   type="button"
                   onClick={stopSpeech}
                   disabled={!speechSupported || speechStatus === 'idle'}
-                  className="inline-flex min-h-[40px] cursor-pointer items-center gap-2 rounded-md border border-[#D6CEBE] bg-white px-4 py-2 text-xs font-semibold text-[#9A3412] transition-colors hover:bg-[#FEF2F2] disabled:cursor-not-allowed disabled:opacity-50 whitespace-nowrap shrink-0"
+                  className="inline-flex min-h-[40px] cursor-pointer items-center gap-2 rounded-md border border-[#D6CEBE] bg-white px-4 py-2 text-xs font-semibold text-[#9A3412] transition-colors hover:bg-[#FEF2F2] disabled:cursor-not-allowed disabled:opacity-50 dark:border-[#D4AF37]/25 dark:bg-[#131F1B] dark:text-[#FCA5A5] dark:hover:bg-[#450A0A]/50 whitespace-nowrap shrink-0"
                 >
                   <Square className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>{t.pdfAudio.stopBtn}</span>
@@ -485,13 +485,13 @@ export function PdfAudioReader({
               {/* Controle de velocidade e seleção de voz/idioma */}
               <div className="flex flex-wrap items-center gap-4">
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-medium text-[#57534E]">
+                  <span className="text-xs font-medium text-[#57534E] dark:text-[#CBD5E1]">
                     {t.pdfAudio.speedLabel}:
                   </span>
                   <div
                     role="group"
                     aria-label={t.pdfAudio.speedLabel}
-                    className="inline-flex rounded-md bg-[#E8E2D5] p-0.5"
+                    className="inline-flex rounded-md bg-[#E8E2D5] p-0.5 dark:bg-[#131F1B]"
                   >
                     {SPEED_OPTIONS.map((spd) => {
                       const active = rate === spd;
@@ -502,8 +502,8 @@ export function PdfAudioReader({
                           onClick={() => handleSpeedChange(spd)}
                           className={`cursor-pointer rounded px-2.5 py-1.5 font-mono text-xs font-semibold tabular-nums transition-colors whitespace-nowrap shrink-0 ${
                             active
-                              ? 'bg-white text-[#14532D] shadow-xs'
-                              : 'text-[#57534E] hover:text-[#1C1917]'
+                              ? 'bg-white text-[#14532D] shadow-xs dark:bg-[#1B4332] dark:text-white'
+                              : 'text-[#57534E] hover:text-[#1C1917] dark:text-[#94A3B8] dark:hover:text-[#F3F4F6]'
                           }`}
                         >
                           {spd}x
@@ -516,9 +516,9 @@ export function PdfAudioReader({
                 <div className="flex flex-wrap items-center gap-2">
                   <label
                     htmlFor="pdf-audio-lang"
-                    className="inline-flex items-center gap-1 text-xs font-medium text-[#57534E]"
+                    className="inline-flex items-center gap-1 text-xs font-medium text-[#57534E] dark:text-[#CBD5E1]"
                   >
-                    <Volume2 className="h-3.5 w-3.5 text-[#14532D]" aria-hidden="true" />
+                    <Volume2 className="h-3.5 w-3.5 text-[#14532D] dark:text-[#6EE7B7]" aria-hidden="true" />
                     <span>{t.pdfAudio.voiceLabel}:</span>
                   </label>
                   <select
@@ -534,7 +534,7 @@ export function PdfAudioReader({
                         speakSegmentAt(activeIndex);
                       }
                     }}
-                    className="min-h-[36px] rounded-md border border-[#D6CEBE] bg-white px-2.5 py-1 text-xs font-medium text-[#1C1917]"
+                    className="min-h-[36px] rounded-md border border-[#D6CEBE] bg-white px-2.5 py-1 text-xs font-medium text-[#1C1917] dark:border-[#D4AF37]/30 dark:bg-[#131F1B] dark:text-[#F3F4F6]"
                   >
                     <option value="pt-BR">Português (PT-BR)</option>
                     <option value="en-US">English (EN-US)</option>
@@ -553,7 +553,7 @@ export function PdfAudioReader({
                           speakSegmentAt(activeIndex);
                         }
                       }}
-                      className="min-h-[36px] max-w-[220px] truncate rounded-md border border-[#D6CEBE] bg-white px-2.5 py-1 text-xs text-[#1C1917]"
+                      className="min-h-[36px] max-w-[220px] truncate rounded-md border border-[#D6CEBE] bg-white px-2.5 py-1 text-xs text-[#1C1917] dark:border-[#D4AF37]/30 dark:bg-[#131F1B] dark:text-[#F3F4F6]"
                     >
                       <option value="">{t.pdfAudio.defaultVoice}</option>
                       {groupedVoices.map((voice) => (
@@ -570,9 +570,9 @@ export function PdfAudioReader({
 
           {/* Lista do texto extraído com acompanhamento e destaque em tempo real */}
           <div className="space-y-2">
-            <p className="text-xs text-[#57534E]">{t.pdfAudio.segmentHint}</p>
+            <p className="text-xs text-[#57534E] dark:text-[#94A3B8]">{t.pdfAudio.segmentHint}</p>
             <div
-              className={`space-y-2 overflow-y-auto rounded-lg border border-[#E2DDD3] bg-[#FBF9F5] p-4 ${
+              className={`space-y-2 overflow-y-auto rounded-lg border border-[#E2DDD3] bg-[#FBF9F5] p-4 dark:border-[#D4AF37]/20 dark:bg-[#0A100E] ${
                 compact ? 'max-h-[38vh]' : 'max-h-[420px]'
               }`}
             >
@@ -584,7 +584,7 @@ export function PdfAudioReader({
                 return (
                   <div key={seg.id}>
                     {showPageDivider && (
-                      <div className="my-2 border-b border-[#D6CEBE] pb-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#78716C] tabular-nums">
+                      <div className="my-2 border-b border-[#D6CEBE] pb-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#78716C] tabular-nums dark:border-[#D4AF37]/20 dark:text-[#E5C158]">
                         {t.pdfAudio.pageLabel} {seg.pageNumber} / {totalPages}
                       </div>
                     )}
@@ -596,10 +596,10 @@ export function PdfAudioReader({
                       onClick={() => speakSegmentAt(idx)}
                       className={`block w-full cursor-pointer rounded-md px-3 py-2 text-left text-sm leading-relaxed transition-colors ${
                         isActive
-                          ? 'bg-[#DCFCE7] font-medium text-[#14532D] ring-1 ring-[#14532D]/40'
+                          ? 'bg-[#DCFCE7] font-medium text-[#14532D] ring-1 ring-[#14532D]/40 dark:bg-[#1B4332] dark:text-[#F3F4F6] dark:ring-[#E5C158]/50'
                           : idx === activeIndex
-                            ? 'bg-white text-[#1C1917] ring-1 ring-[#D6CEBE]'
-                            : 'text-[#44403C] hover:bg-white hover:text-[#1C1917]'
+                            ? 'bg-white text-[#1C1917] ring-1 ring-[#D6CEBE] dark:bg-[#131F1B] dark:text-[#F3F4F6] dark:ring-[#D4AF37]/30'
+                            : 'text-[#44403C] hover:bg-white hover:text-[#1C1917] dark:text-[#CBD5E1] dark:hover:bg-[#131F1B] dark:hover:text-[#F3F4F6]'
                       }`}
                     >
                       {seg.text}
@@ -613,7 +613,7 @@ export function PdfAudioReader({
       )}
 
       {!extracting && segments.length === 0 && !extractError && (
-        <div className="mt-6 rounded-lg border border-dashed border-[#D6CEBE] bg-[#FBF9F5] px-6 py-8 text-center text-sm text-[#57534E]">
+        <div className="mt-6 rounded-lg border border-dashed border-[#D6CEBE] bg-[#FBF9F5] px-6 py-8 text-center text-sm text-[#57534E] dark:border-[#D4AF37]/25 dark:bg-[#0A100E] dark:text-[#94A3B8]">
           {t.pdfAudio.emptyState}
         </div>
       )}

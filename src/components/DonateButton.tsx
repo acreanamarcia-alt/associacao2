@@ -22,7 +22,8 @@ export function DonateButton({
   const variantClasses = {
     primary: 'bg-[#9A3412] text-white hover:bg-[#7C2D12] border border-transparent',
     accent: 'bg-[#14532D] text-white hover:bg-[#0F3F22] border border-transparent',
-    outline: 'bg-white text-[#9A3412] border border-[#9A3412]/40 hover:bg-[#FFF7ED]',
+    outline:
+      'bg-white text-[#9A3412] border border-[#9A3412]/40 hover:bg-[#FFF7ED] dark:bg-[#131F1B] dark:text-[#FCA5A5] dark:border-[#FCA5A5]/40 dark:hover:bg-[#2A1817]',
   }[variant];
 
   return (

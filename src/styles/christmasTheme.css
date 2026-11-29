@@ -1,12 +1,18 @@
 /* ==========================================================================
-   TEMA NATALINO ELEGANTE & SUAVE (.tema-natal)
+   TEMA NATALINO ELEGANTE & SUAVE (.tema-natal + .tema-natal.dark)
    --------------------------------------------------------------------------
-   Paleta:
+   Paleta Modo Claro (.tema-natal):
    - Fundo Principal:     #FFFFFF / #FAFAFA (Branco puro / Branco gelo suave)
    - Verde Pinheiro:      #1E5631 / #15803D (Ações e destaques principais)
    - Vermelho Natalino:   #C0392B / #B91C1C (Vermelho fosco elegante)
    - Dourado Champanhe:   #D4AF37 / #E5C158 (Bordas finas, ícones, brilho suave)
    - Texto Principal:     #1F2937 (Cinza escuro de alto contraste)
+
+   Paleta Modo Escuro (.tema-natal.dark):
+   - Fundo Principal:     #0A100E / #0F1815 (Pinheiro noturno profundo)
+   - Cards & Containers:  #131F1B (Superfície verde-ébano com borda dourada)
+   - Dourado Champanhe:   #E5C158 / #D4AF37 (Bordas luminosas e destaques)
+   - Texto Principal:     #F3F4F6 (Branco neve suave de alto contraste)
 
    Para desativar após as festas:
    - Remova `.tema-natal` do <html> ou defina `CHRISTMAS_THEME_ENABLED = false`
@@ -32,6 +38,22 @@
   color: var(--natal-texto);
 }
 
+.tema-natal.dark {
+  --natal-fundo: #0a100e;
+  --natal-fundo-suave: #0f1815;
+  --natal-pinho: #1e5631;
+  --natal-pinho-hover: #256b3d;
+  --natal-vermelho: #b91c1c;
+  --natal-vermelho-escuro: #991b1b;
+  --natal-dourado: #d4af37;
+  --natal-dourado-claro: #e5c158;
+  --natal-dourado-borda: rgba(229, 193, 88, 0.28);
+  --natal-dourado-borda-hover: rgba(229, 193, 88, 0.62);
+  --natal-card: #131f1b;
+  --natal-texto: #f3f4f6;
+  --natal-neve: #e2e8f0;
+}
+
 .tema-natal body,
 .tema-natal .bg-\[\#FBF9F5\] {
   background-color: var(--natal-fundo);
@@ -45,11 +67,17 @@
   color: var(--natal-texto);
 }
 
-/* Cabeçalho e rodapé com fundo branco/gelo leve e fio dourado */
+/* Cabeçalho e rodapé com fio dourado */
 .tema-natal header {
   background-color: rgba(255, 255, 255, 0.96);
   border-bottom-color: var(--natal-dourado-borda);
   box-shadow: 0 2px 12px -4px rgba(212, 175, 55, 0.12);
+}
+
+.tema-natal.dark header {
+  background-color: rgba(10, 16, 14, 0.94);
+  border-bottom-color: var(--natal-dourado-borda);
+  box-shadow: 0 4px 18px -4px rgba(0, 0, 0, 0.65);
 }
 
 .tema-natal footer {
@@ -81,44 +109,49 @@
   animation: natalBannerSlideFade 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+.tema-natal.dark .natal-banner {
+  background: linear-gradient(90deg, #5c1212 0%, #8b1e1e 50%, #5c1212 100%);
+  border-bottom-color: rgba(229, 193, 88, 0.45);
+}
+
 .tema-natal .natal-banner-gold-dot {
   color: var(--natal-dourado-claro);
 }
 
-/* --- 2. Paleta Natalina Suave (Pinheiro #1E5631 / Vermelho #C0392B) ------- */
-.tema-natal .bg-\[\#14532D\] {
+/* --- 2. Paleta Natalina Suave (Pinheiro / Vermelho / Dourado no Escuro) --- */
+.tema-natal:not(.dark) .bg-\[\#14532D\] {
   background-color: var(--natal-pinho);
 }
 
-.tema-natal .hover\:bg-\[\#0F3F22\]:hover {
+.tema-natal:not(.dark) .hover\:bg-\[\#0F3F22\]:hover {
   background-color: var(--natal-pinho-hover);
 }
 
-.tema-natal .text-\[\#14532D\] {
+.tema-natal:not(.dark) .text-\[\#14532D\] {
   color: var(--natal-pinho);
 }
 
-.tema-natal .border-\[\#14532D\] {
+.tema-natal:not(.dark) .border-\[\#14532D\] {
   border-color: var(--natal-pinho);
 }
 
-.tema-natal .bg-\[\#9A3412\] {
+.tema-natal:not(.dark) .bg-\[\#9A3412\] {
   background-color: var(--natal-vermelho);
 }
 
-.tema-natal .hover\:bg-\[\#7C2D12\]:hover {
+.tema-natal:not(.dark) .hover\:bg-\[\#7C2D12\]:hover {
   background-color: var(--natal-vermelho-escuro);
 }
 
-.tema-natal .text-\[\#9A3412\] {
+.tema-natal:not(.dark) .text-\[\#9A3412\] {
   color: var(--natal-vermelho);
 }
 
-.tema-natal .border-\[\#9A3412\]\/40 {
+.tema-natal:not(.dark) .border-\[\#9A3412\]\/40 {
   border-color: rgba(192, 57, 43, 0.42);
 }
 
-/* --- 3. Cards em Destaque: Fundo Branco Puro + Borda Dourada + Brilho Suave */
+/* --- 3. Cards em Destaque: Borda Dourada + Brilho Suave ------------------ */
 .tema-natal main .bg-white.rounded-lg,
 .tema-natal main .bg-white.rounded-xl,
 .tema-natal main figure.bg-white,
@@ -130,8 +163,19 @@
     0 4px 16px -4px rgba(212, 175, 55, 0.16),
     0 1px 4px rgba(30, 86, 49, 0.06);
   transition:
+    background-color 200ms ease,
     border-color 200ms ease,
     box-shadow 220ms ease;
+}
+
+.tema-natal.dark main .bg-white.rounded-lg,
+.tema-natal.dark main .bg-white.rounded-xl,
+.tema-natal.dark main figure.bg-white,
+.tema-natal.dark main article.bg-white,
+.tema-natal.dark main aside .bg-white.rounded-lg {
+  box-shadow:
+    0 8px 24px -6px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(229, 193, 88, 0.14);
 }
 
 .tema-natal main .bg-white.rounded-lg:hover,
@@ -144,12 +188,29 @@
     0 2px 6px rgba(30, 86, 49, 0.08);
 }
 
+.tema-natal.dark main .bg-white.rounded-lg:hover,
+.tema-natal.dark main .bg-white.rounded-xl:hover,
+.tema-natal.dark main figure.bg-white:hover,
+.tema-natal.dark main article.bg-white:hover {
+  box-shadow:
+    0 10px 28px -6px rgba(0, 0, 0, 0.68),
+    0 0 16px -4px rgba(229, 193, 88, 0.24);
+}
+
 /* Card de destaque verde (contador de visitantes / destaques institucionais) */
 .tema-natal main .bg-\[\#14532D\].rounded-lg {
   border-color: rgba(229, 193, 88, 0.52);
   box-shadow:
     0 6px 18px -4px rgba(30, 86, 49, 0.24),
     0 0 0 1px rgba(212, 175, 55, 0.24);
+}
+
+.tema-natal.dark main .bg-\[\#14532D\].rounded-lg {
+  background-color: #153c24;
+  border-color: rgba(229, 193, 88, 0.45);
+  box-shadow:
+    0 10px 26px -6px rgba(0, 0, 0, 0.58),
+    0 0 16px -4px rgba(229, 193, 88, 0.2);
 }
 
 /* --- 4. Efeito de Neve Discreto (CSS Puro, mobile-friendly, pointer-events: none) */
@@ -185,6 +246,10 @@
   animation-iteration-count: infinite;
 }
 
+.tema-natal.dark .natal-snowflake {
+  color: #e2e8f0;
+}
+
 /* --- 5. Luzinhas delicadas no topo do cabeçalho --------------------------- */
 @keyframes natalTwinkle {
   0%,
@@ -214,8 +279,17 @@
   color: var(--natal-vermelho);
 }
 
+.tema-natal.dark header nav a:hover,
+.tema-natal.dark header nav button:hover {
+  color: var(--natal-dourado-claro);
+}
+
 .tema-natal footer a:hover {
   color: var(--natal-pinho);
+}
+
+.tema-natal.dark footer a:hover {
+  color: var(--natal-dourado-claro);
 }
 
 .tema-natal button.bg-\[\#14532D\],

@@ -224,24 +224,24 @@ export function ChristmasCardCornerAccent({ className = '' }: { className?: stri
     <svg
       aria-hidden="true"
       viewBox="0 0 36 28"
-      className={`pointer-events-none absolute top-1.5 right-1.5 h-4 w-6 opacity-80 ${className}`}
+      className={`pointer-events-none absolute top-1.5 right-1.5 h-4 w-6 opacity-80 text-[#1E5631] dark:text-[#6EE7B7] ${className}`}
       fill="none"
     >
       {/* Ramo de pinheiro minimalista */}
       <path
         d="M4 8c8 0 15 3 22 9M10 12c5 0 9 2 13 5"
-        stroke="#1E5631"
+        stroke="currentColor"
         strokeWidth="1.25"
         strokeLinecap="round"
-        strokeOpacity="0.6"
+        strokeOpacity="0.7"
       />
       {/* Bagas vermelhas sutis */}
-      <circle cx="20" cy="12" r="1.4" fill="#C0392B" fillOpacity="0.85" />
-      <circle cx="23.2" cy="14.2" r="1.15" fill="#B91C1C" fillOpacity="0.85" />
+      <circle cx="20" cy="12" r="1.4" fill="#C0392B" fillOpacity="0.9" />
+      <circle cx="23.2" cy="14.2" r="1.15" fill="#DC2626" fillOpacity="0.9" />
       {/* Estrela dourada champanhe */}
       <path
         d="M29 3L30.1 6.4L33.5 7.5L30.1 8.6L29 12L27.9 8.6L24.5 7.5L27.9 6.4L29 3Z"
-        fill="#D4AF37"
+        fill="#E5C158"
       />
     </svg>
   );
@@ -258,8 +258,12 @@ export function ChristmasSectionDivider() {
   return (
     <div aria-hidden="true" className="pointer-events-none relative mx-auto max-w-[1200px] px-6">
       <div className="absolute inset-x-6 -top-3 flex items-center justify-center">
-        <span className="inline-flex items-center gap-2 rounded-full border border-[#D4AF37]/45 bg-white px-3 py-0.5 shadow-2xs">
-          <svg viewBox="0 0 20 12" className="h-2.5 w-4 text-[#1E5631]" fill="none">
+        <span className="inline-flex items-center gap-2 rounded-full border border-[#D4AF37]/45 bg-white px-3 py-0.5 shadow-2xs dark:border-[#E5C158]/40 dark:bg-[#131F1B]">
+          <svg
+            viewBox="0 0 20 12"
+            className="h-2.5 w-4 text-[#1E5631] dark:text-[#6EE7B7]"
+            fill="none"
+          >
             <path
               d="M1 8c4-3 8-4 14-3M5 9c2-2 5-3 9-2"
               stroke="currentColor"
@@ -268,10 +272,18 @@ export function ChristmasSectionDivider() {
             />
             <circle cx="16" cy="5.5" r="1.3" fill="#C0392B" />
           </svg>
-          <svg viewBox="0 0 16 16" className="h-3 w-3 text-[#D4AF37]" fill="currentColor">
+          <svg
+            viewBox="0 0 16 16"
+            className="h-3 w-3 text-[#D4AF37] dark:text-[#E5C158]"
+            fill="currentColor"
+          >
             <path d="M8 0.5L9.7 5.8L15 7.5L9.7 9.2L8 14.5L6.3 9.2L1 7.5L6.3 5.8L8 0.5Z" />
           </svg>
-          <svg viewBox="0 0 20 12" className="h-2.5 w-4 text-[#1E5631] scale-x-[-1]" fill="none">
+          <svg
+            viewBox="0 0 20 12"
+            className="h-2.5 w-4 scale-x-[-1] text-[#1E5631] dark:text-[#6EE7B7]"
+            fill="none"
+          >
             <path
               d="M1 8c4-3 8-4 14-3M5 9c2-2 5-3 9-2"
               stroke="currentColor"
@@ -297,13 +309,13 @@ export function ChristmasFooterAccent() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none flex items-center justify-center gap-3 border-b border-[#D4AF37]/35 bg-gradient-to-r from-[#1E5631]/5 via-[#C0392B]/5 to-[#1E5631]/5 px-6 py-2 text-[11px] font-medium text-[#1E5631]"
+      className="pointer-events-none flex items-center justify-center gap-3 border-b border-[#D4AF37]/35 bg-gradient-to-r from-[#1E5631]/5 via-[#C0392B]/5 to-[#1E5631]/5 px-6 py-2 text-[11px] font-medium text-[#1E5631] dark:border-[#E5C158]/25 dark:from-[#1E5631]/30 dark:via-[#991B1B]/25 dark:to-[#1E5631]/30 dark:text-[#E5C158]"
     >
-      <svg viewBox="0 0 16 16" className="h-3 w-3 text-[#D4AF37]" fill="currentColor">
+      <svg viewBox="0 0 16 16" className="h-3 w-3 text-[#D4AF37] dark:text-[#E5C158]" fill="currentColor">
         <path d="M8 0.5L9.7 5.8L15 7.5L9.7 9.2L8 14.5L6.3 9.2L1 7.5L6.3 5.8L8 0.5Z" />
       </svg>
       <span>Boas Festas · Solidariedade e Esperança no Natal 2026</span>
-      <svg viewBox="0 0 16 16" className="h-3 w-3 text-[#D4AF37]" fill="currentColor">
+      <svg viewBox="0 0 16 16" className="h-3 w-3 text-[#D4AF37] dark:text-[#E5C158]" fill="currentColor">
         <path d="M8 0.5L9.7 5.8L15 7.5L9.7 9.2L8 14.5L6.3 9.2L1 7.5L6.3 5.8L8 0.5Z" />
       </svg>
     </div>

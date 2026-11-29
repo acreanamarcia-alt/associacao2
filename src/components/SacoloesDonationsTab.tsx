@@ -56,21 +56,21 @@ export function SacoloesDonationsTab({
       id="sacoloes-panel"
       role="tabpanel"
       aria-label="Doações de Sacolões"
-      className="mt-6 space-y-8 rounded-lg border border-[#D6CEBE] bg-white p-6 sm:p-8"
+      className="mt-6 space-y-8 rounded-lg border border-[#D6CEBE] bg-white p-6 dark:border-[#D4AF37]/25 dark:bg-[#131F1B] sm:p-8"
     >
       {/* Texto editorial descrevendo a atividade */}
-      <div className="grid grid-cols-1 gap-8 border-b border-[#E2DDD3] pb-8 lg:grid-cols-12">
+      <div className="grid grid-cols-1 gap-8 border-b border-[#E2DDD3] pb-8 dark:border-[#D4AF37]/20 lg:grid-cols-12">
         <div className="space-y-4 lg:col-span-7">
-          <p className="text-xs font-medium uppercase tracking-widest text-[#14532D]">
+          <p className="text-xs font-medium uppercase tracking-widest text-[#14532D] dark:text-[#E5C158]">
             {t.sacoloes.kicker}
           </p>
-          <h3 className="font-serif text-2xl font-semibold tracking-tight text-[#1C1917] sm:text-3xl [text-wrap:balance]">
+          <h3 className="font-serif text-2xl font-semibold tracking-tight text-[#1C1917] dark:text-[#F3F4F6] sm:text-3xl [text-wrap:balance]">
             {t.sacoloes.title}
           </h3>
-          <p className="max-w-2xl text-base font-medium leading-relaxed text-[#292524]">
+          <p className="max-w-2xl text-base font-medium leading-relaxed text-[#292524] dark:text-[#E2E8F0]">
             {t.sacoloes.lead}
           </p>
-          <div className="max-w-2xl space-y-3 text-sm leading-relaxed text-[#44403C]">
+          <div className="max-w-2xl space-y-3 text-sm leading-relaxed text-[#44403C] dark:text-[#CBD5E1]">
             <p>{t.sacoloes.p1}</p>
             <p>{t.sacoloes.p2}</p>
           </div>
@@ -79,7 +79,7 @@ export function SacoloesDonationsTab({
             <button
               type="button"
               onClick={onDonatePix}
-              className="inline-flex min-h-[42px] cursor-pointer items-center gap-2 rounded-md bg-[#14532D] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#0F3F22] whitespace-nowrap shrink-0"
+              className="inline-flex min-h-[42px] cursor-pointer items-center gap-2 rounded-md bg-[#14532D] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#0F3F22] dark:bg-[#1B4332] dark:hover:bg-[#2D6A4F] whitespace-nowrap shrink-0"
             >
               <HeartHandshake className="h-4 w-4" aria-hidden="true" />
               <span>{t.sacoloes.ctaPix}</span>
@@ -87,18 +87,18 @@ export function SacoloesDonationsTab({
             <button
               type="button"
               onClick={onSchedulePickup}
-              className="inline-flex min-h-[42px] cursor-pointer items-center gap-2 rounded-md border border-[#D6CEBE] bg-[#FBF9F5] px-4 py-2 text-xs font-semibold text-[#1C1917] transition-colors hover:bg-[#EFEBE3] whitespace-nowrap shrink-0"
+              className="inline-flex min-h-[42px] cursor-pointer items-center gap-2 rounded-md border border-[#D6CEBE] bg-[#FBF9F5] px-4 py-2 text-xs font-semibold text-[#1C1917] transition-colors hover:bg-[#EFEBE3] dark:border-[#D4AF37]/30 dark:bg-[#0A100E] dark:text-[#F3F4F6] dark:hover:bg-[#1E2E28] whitespace-nowrap shrink-0"
             >
-              <Truck className="h-4 w-4 text-[#14532D]" aria-hidden="true" />
+              <Truck className="h-4 w-4 text-[#14532D] dark:text-[#6EE7B7]" aria-hidden="true" />
               <span>{t.sacoloes.ctaPickup}</span>
             </button>
           </div>
         </div>
 
-        <div className="divide-y divide-[#E2DDD3] rounded-lg border border-[#E2DDD3] bg-[#FBF9F5] px-5 py-2 lg:col-span-5">
+        <div className="divide-y divide-[#E2DDD3] rounded-lg border border-[#E2DDD3] bg-[#FBF9F5] px-5 py-2 dark:divide-[#D4AF37]/15 dark:border-[#D4AF37]/20 dark:bg-[#0A100E] lg:col-span-5">
           {SACOLOES_ACTIVITY_TEXT.pillars.map((pillar, idx) => (
             <div key={pillar.index} className="py-4">
-              <p className="font-mono text-xs font-semibold tabular-nums text-[#9A3412]">
+              <p className="font-mono text-xs font-semibold tabular-nums text-[#9A3412] dark:text-[#E5C158]">
                 {pillar.index}.{' '}
                 {idx === 0
                   ? pick({
@@ -118,7 +118,7 @@ export function SacoloesDonationsTab({
                         es: 'Entrega Directa Puerta a Puerta',
                       })}
               </p>
-              <p className="mt-1.5 text-xs leading-relaxed text-[#44403C]">
+              <p className="mt-1.5 text-xs leading-relaxed text-[#44403C] dark:text-[#CBD5E1]">
                 {idx === 0
                   ? pick({
                       pt: pillar.detail,
@@ -146,16 +146,16 @@ export function SacoloesDonationsTab({
       <div>
         <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
           <div>
-            <p className="text-xs font-medium uppercase tracking-widest text-[#78716C]">
+            <p className="text-xs font-medium uppercase tracking-widest text-[#78716C] dark:text-[#94A3B8]">
               {t.sacoloes.galleryKicker}{' '}
               <span className="font-mono tabular-nums">{SACOLOES_GALLERY_ITEMS.length}</span>{' '}
               {t.sacoloes.galleryRecordsSuffix}
             </p>
-            <h4 className="mt-1 font-serif text-xl font-semibold text-[#1C1917]">
+            <h4 className="mt-1 font-serif text-xl font-semibold text-[#1C1917] dark:text-[#F3F4F6]">
               {t.sacoloes.galleryTitle}
             </h4>
           </div>
-          <p className="text-xs text-[#57534E]">{t.sacoloes.galleryHint}</p>
+          <p className="text-xs text-[#57534E] dark:text-[#94A3B8]">{t.sacoloes.galleryHint}</p>
         </div>
 
         <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -165,19 +165,19 @@ export function SacoloesDonationsTab({
               <figure
                 key={item.id}
                 id={item.id}
-                className="group flex flex-col justify-between rounded-lg border border-[#D6CEBE] bg-[#FBF9F5] p-4 transition-colors hover:border-[#14532D]/50"
+                className="group flex flex-col justify-between rounded-lg border border-[#D6CEBE] bg-[#FBF9F5] p-4 transition-colors hover:border-[#14532D]/50 dark:border-[#D4AF37]/25 dark:bg-[#0A100E] dark:hover:border-[#E5C158]/50"
               >
                 <div>
                   <button
                     type="button"
                     onClick={() => setSelectedIndex(index)}
                     aria-label={`Ampliar ${item.registerNumber} — ${item.title}`}
-                    className="relative block aspect-[3/4] w-full cursor-pointer overflow-hidden rounded bg-[#EFEBE3]"
+                    className="relative block aspect-[3/4] w-full cursor-pointer overflow-hidden rounded bg-[#EFEBE3] dark:bg-[#192823]"
                   >
                     {hasFailed ? (
-                      <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-[#EFEBE3] p-6 text-center text-[#57534E]">
-                        <PackageCheck className="h-8 w-8 text-[#14532D]" aria-hidden="true" />
-                        <p className="font-serif text-sm font-semibold text-[#1C1917]">
+                      <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-[#EFEBE3] p-6 text-center text-[#57534E] dark:bg-[#192823] dark:text-[#CBD5E1]">
+                        <PackageCheck className="h-8 w-8 text-[#14532D] dark:text-[#6EE7B7]" aria-hidden="true" />
+                        <p className="font-serif text-sm font-semibold text-[#1C1917] dark:text-[#F3F4F6]">
                           {item.title}
                         </p>
                       </div>
@@ -198,20 +198,20 @@ export function SacoloesDonationsTab({
                   </button>
 
                   <div className="mt-3.5">
-                    <p className="font-mono text-[11px] uppercase tracking-wider text-[#78716C]">
+                    <p className="font-mono text-[11px] uppercase tracking-wider text-[#78716C] dark:text-[#94A3B8]">
                       {item.registerNumber} · {item.periodLabel}
                     </p>
-                    <h5 className="mt-1 font-serif text-lg font-semibold leading-snug text-[#1C1917]">
+                    <h5 className="mt-1 font-serif text-lg font-semibold leading-snug text-[#1C1917] dark:text-[#F3F4F6]">
                       {item.title}
                     </h5>
-                    <figcaption className="mt-1.5 font-serif text-xs leading-relaxed italic text-[#57534E]">
+                    <figcaption className="mt-1.5 font-serif text-xs leading-relaxed italic text-[#57534E] dark:text-[#94A3B8]">
                       {item.caption}
                     </figcaption>
                   </div>
                 </div>
 
-                <div className="mt-4 border-t border-[#E2DDD3] pt-3 text-[11px] text-[#57534E]">
-                  <span className="font-medium text-[#14532D]">{t.sacoloes.itemsPrefix}</span>{' '}
+                <div className="mt-4 border-t border-[#E2DDD3] pt-3 text-[11px] text-[#57534E] dark:border-[#D4AF37]/15 dark:text-[#CBD5E1]">
+                  <span className="font-medium text-[#14532D] dark:text-[#6EE7B7]">{t.sacoloes.itemsPrefix}</span>{' '}
                   {item.itemsSummary}
                 </div>
               </figure>
@@ -230,10 +230,10 @@ export function SacoloesDonationsTab({
           onClick={() => setSelectedIndex(null)}
         >
           <div
-            className="grid max-h-[90vh] w-full max-w-5xl grid-cols-1 overflow-y-auto rounded-lg border border-[#D6CEBE] bg-[#FBF9F5] shadow-2xl lg:grid-cols-12"
+            className="grid max-h-[90vh] w-full max-w-5xl grid-cols-1 overflow-y-auto rounded-lg border border-[#D6CEBE] bg-[#FBF9F5] shadow-2xl dark:border-[#D4AF37]/30 dark:bg-[#131F1B] lg:grid-cols-12"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-center bg-[#EFEBE3] p-4 sm:p-8 lg:col-span-7">
+            <div className="flex items-center justify-center bg-[#EFEBE3] p-4 dark:bg-[#0A100E] sm:p-8 lg:col-span-7">
               <img
                 src={activeItem.imageSrc}
                 alt={`${activeItem.registerNumber} — ${activeItem.title}`}
@@ -246,12 +246,12 @@ export function SacoloesDonationsTab({
               <div>
                 <div className="flex items-start justify-between gap-4">
                   <div>
-                    <p className="font-mono text-xs uppercase tracking-widest text-[#78716C]">
+                    <p className="font-mono text-xs uppercase tracking-widest text-[#78716C] dark:text-[#94A3B8]">
                       {activeItem.registerNumber} · {t.sacoloes.modalSub}
                     </p>
                     <h3
                       id="sacolao-modal-title"
-                      className="mt-1 font-serif text-2xl font-semibold text-[#1C1917]"
+                      className="mt-1 font-serif text-2xl font-semibold text-[#1C1917] dark:text-[#F3F4F6]"
                     >
                       {activeItem.title}
                     </h3>
@@ -260,36 +260,36 @@ export function SacoloesDonationsTab({
                     type="button"
                     onClick={() => setSelectedIndex(null)}
                     aria-label="Fechar visualização ampliada"
-                    className="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-md border border-[#E2DDD3] text-[#1C1917] hover:bg-[#EFEBE3]"
+                    className="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-md border border-[#E2DDD3] text-[#1C1917] hover:bg-[#EFEBE3] dark:border-[#D4AF37]/30 dark:text-[#F3F4F6] dark:hover:bg-[#1E2E28]"
                   >
                     <X className="h-5 w-5" />
                   </button>
                 </div>
 
-                <p className="mt-4 font-serif text-sm leading-relaxed italic text-[#44403C]">
+                <p className="mt-4 font-serif text-sm leading-relaxed italic text-[#44403C] dark:text-[#CBD5E1]">
                   {activeItem.caption}
                 </p>
 
-                <dl className="mt-6 divide-y divide-[#E2DDD3] border-y border-[#E2DDD3] text-xs">
+                <dl className="mt-6 divide-y divide-[#E2DDD3] border-y border-[#E2DDD3] text-xs dark:divide-[#D4AF37]/15 dark:border-[#D4AF37]/20">
                   <div className="flex justify-between gap-4 py-3">
-                    <dt className="text-[#78716C]">{t.sacoloes.modalModality}</dt>
-                    <dd className="text-right font-medium text-[#14532D]">
+                    <dt className="text-[#78716C] dark:text-[#94A3B8]">{t.sacoloes.modalModality}</dt>
+                    <dd className="text-right font-medium text-[#14532D] dark:text-[#6EE7B7]">
                       {activeItem.periodLabel}
                     </dd>
                   </div>
                   <div className="flex justify-between gap-4 py-3">
-                    <dt className="text-[#78716C]">{t.sacoloes.modalLocation}</dt>
-                    <dd className="text-right font-medium text-[#1C1917]">
+                    <dt className="text-[#78716C] dark:text-[#94A3B8]">{t.sacoloes.modalLocation}</dt>
+                    <dd className="text-right font-medium text-[#1C1917] dark:text-[#F3F4F6]">
                       {activeItem.locationLabel}
                     </dd>
                   </div>
                   <div className="flex justify-between gap-4 py-3">
-                    <dt className="text-[#78716C]">{t.sacoloes.modalComposition}</dt>
-                    <dd className="text-right text-[#1C1917]">{activeItem.itemsSummary}</dd>
+                    <dt className="text-[#78716C] dark:text-[#94A3B8]">{t.sacoloes.modalComposition}</dt>
+                    <dd className="text-right text-[#1C1917] dark:text-[#E2E8F0]">{activeItem.itemsSummary}</dd>
                   </div>
                   <div className="flex justify-between gap-4 py-3">
-                    <dt className="text-[#78716C]">{t.sacoloes.modalResponsible}</dt>
-                    <dd className="text-right text-[#1C1917]">
+                    <dt className="text-[#78716C] dark:text-[#94A3B8]">{t.sacoloes.modalResponsible}</dt>
+                    <dd className="text-right text-[#1C1917] dark:text-[#E2E8F0]">
                       Projeto Sopão · Ass. Recanto Social Bom Pastor
                     </dd>
                   </div>
@@ -305,13 +305,13 @@ export function SacoloesDonationsTab({
                         SACOLOES_GALLERY_ITEMS.length
                     )
                   }
-                  className="inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-md border border-[#D6CEBE] bg-white px-3.5 py-2 text-xs font-medium text-[#1C1917] hover:bg-[#EFEBE3]"
+                  className="inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-md border border-[#D6CEBE] bg-white px-3.5 py-2 text-xs font-medium text-[#1C1917] hover:bg-[#EFEBE3] dark:border-[#D4AF37]/30 dark:bg-[#0A100E] dark:text-[#F3F4F6] dark:hover:bg-[#1E2E28]"
                 >
                   <ChevronLeft className="h-4 w-4" aria-hidden="true" />
                   <span>{t.sacoloes.prevBtn}</span>
                 </button>
 
-                <span className="font-mono text-xs tabular-nums text-[#78716C]">
+                <span className="font-mono text-xs tabular-nums text-[#78716C] dark:text-[#94A3B8]">
                   {selectedIndex + 1} / {SACOLOES_GALLERY_ITEMS.length}
                 </span>
 
@@ -320,7 +320,7 @@ export function SacoloesDonationsTab({
                   onClick={() =>
                     setSelectedIndex((selectedIndex + 1) % SACOLOES_GALLERY_ITEMS.length)
                   }
-                  className="inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-md border border-[#D6CEBE] bg-white px-3.5 py-2 text-xs font-medium text-[#1C1917] hover:bg-[#EFEBE3]"
+                  className="inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-md border border-[#D6CEBE] bg-white px-3.5 py-2 text-xs font-medium text-[#1C1917] hover:bg-[#EFEBE3] dark:border-[#D4AF37]/30 dark:bg-[#0A100E] dark:text-[#F3F4F6] dark:hover:bg-[#1E2E28]"
                 >
                   <span>{t.sacoloes.nextBtn}</span>
                   <ChevronRight className="h-4 w-4" aria-hidden="true" />

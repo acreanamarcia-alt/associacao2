@@ -351,7 +351,7 @@ export function PwaNotificationsPanel({
   const permissionBadge = () => {
     if (support.permission === 'granted') {
       return (
-        <span className="inline-flex items-center gap-1.5 rounded bg-[#F0FDF4] px-2.5 py-1 text-xs font-semibold text-[#14532D] border border-[#14532D]/25">
+        <span className="inline-flex items-center gap-1.5 rounded bg-[#F0FDF4] px-2.5 py-1 text-xs font-semibold text-[#14532D] border border-[#14532D]/25 dark:bg-[#14532D]/30 dark:text-[#6EE7B7] dark:border-[#6EE7B7]/30">
           <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Permissão Concedida</span>
         </span>
@@ -359,7 +359,7 @@ export function PwaNotificationsPanel({
     }
     if (support.permission === 'denied') {
       return (
-        <span className="inline-flex items-center gap-1.5 rounded bg-[#FEF2F2] px-2.5 py-1 text-xs font-semibold text-[#991B1B] border border-[#DC2626]/30">
+        <span className="inline-flex items-center gap-1.5 rounded bg-[#FEF2F2] px-2.5 py-1 text-xs font-semibold text-[#991B1B] border border-[#DC2626]/30 dark:bg-[#450A0A]/50 dark:text-[#FCA5A5] dark:border-[#FCA5A5]/30">
           <BellOff className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Bloqueada pelo Navegador</span>
         </span>
@@ -367,14 +367,14 @@ export function PwaNotificationsPanel({
     }
     if (support.permission === 'unsupported') {
       return (
-        <span className="inline-flex items-center gap-1.5 rounded bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-600 border border-slate-200">
+        <span className="inline-flex items-center gap-1.5 rounded bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-600 border border-slate-200 dark:bg-[#0A100E] dark:text-[#94A3B8] dark:border-[#D4AF37]/20">
           <BellOff className="h-3.5 w-3.5" aria-hidden="true" />
           <span>API Não Suportada</span>
         </span>
       );
     }
     return (
-      <span className="inline-flex items-center gap-1.5 rounded bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-800 border border-amber-300">
+      <span className="inline-flex items-center gap-1.5 rounded bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-800 border border-amber-300 dark:bg-[#451A03]/40 dark:text-[#E5C158] dark:border-[#E5C158]/30">
         <Bell className="h-3.5 w-3.5" aria-hidden="true" />
         <span>Aguardando Ativação</span>
       </span>
@@ -384,20 +384,20 @@ export function PwaNotificationsPanel({
   return (
     <div className="space-y-6">
       {/* Status Banner & Permission Controls */}
-      <div className="rounded-lg border border-slate-200 bg-white p-6">
+      <div className="rounded-lg border border-slate-200 bg-white p-6 dark:border-[#D4AF37]/25 dark:bg-[#131F1B]">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="max-w-2xl">
             <div className="flex flex-wrap items-center gap-2.5">
-              <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-[#14532D]">
+              <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-[#14532D] dark:text-[#E5C158]">
                 <BellRing className="h-4 w-4" aria-hidden="true" />
                 <span>API de Notificações Nativas do PWA</span>
               </span>
               {permissionBadge()}
             </div>
-            <h2 className="mt-2 font-serif text-xl font-semibold text-slate-900">
+            <h2 className="mt-2 font-serif text-xl font-semibold text-slate-900 dark:text-[#F3F4F6]">
               Central de Alertas PWA aos Voluntários
             </h2>
-            <p className="mt-1 text-xs leading-relaxed text-slate-600">
+            <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-[#94A3B8]">
               Dispare notificações nativas pelo Service Worker do PWA para convocar voluntários em
               novas escalas de trabalho ou emitir alertas imediatos de emergência de estoque do
               sopão. Todos os alertas também são sincronizados em tempo real entre guias do portal.
@@ -409,7 +409,7 @@ export function PwaNotificationsPanel({
               <button
                 type="button"
                 onClick={() => void handleRequestPermission()}
-                className="inline-flex min-h-[40px] cursor-pointer items-center gap-2 rounded-md bg-[#14532D] px-4 py-2 text-xs font-semibold text-white hover:bg-[#0F3F22]"
+                className="inline-flex min-h-[40px] cursor-pointer items-center gap-2 rounded-md bg-[#14532D] px-4 py-2 text-xs font-semibold text-white hover:bg-[#0F3F22] dark:bg-[#1B4332] dark:hover:bg-[#2D6A4F]"
               >
                 <BellRing className="h-4 w-4" aria-hidden="true" />
                 <span>Ativar Notificações PWA</span>
@@ -419,7 +419,7 @@ export function PwaNotificationsPanel({
             <button
               type="button"
               onClick={() => void handleTestNotification()}
-              className="inline-flex min-h-[40px] cursor-pointer items-center gap-2 rounded-md border border-[#14532D] bg-white px-4 py-2 text-xs font-semibold text-[#14532D] hover:bg-[#F0FDF4]"
+              className="inline-flex min-h-[40px] cursor-pointer items-center gap-2 rounded-md border border-[#14532D] bg-white px-4 py-2 text-xs font-semibold text-[#14532D] hover:bg-[#F0FDF4] dark:border-[#E5C158]/50 dark:bg-[#0A100E] dark:text-[#E5C158] dark:hover:bg-[#1A2923]"
             >
               <Send className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Testar Notificação Nativa</span>
@@ -429,7 +429,7 @@ export function PwaNotificationsPanel({
               type="button"
               onClick={() => void refreshSupport()}
               aria-label="Atualizar status das notificações PWA"
-              className="inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-md border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50"
+              className="inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-md border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 dark:border-[#D4AF37]/30 dark:bg-[#0A100E] dark:text-[#F3F4F6] dark:hover:bg-[#1A2923]"
             >
               <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Verificar</span>
@@ -438,10 +438,10 @@ export function PwaNotificationsPanel({
         </div>
 
         {/* Technical Capabilities Strip */}
-        <div className="mt-5 grid grid-cols-1 gap-3 border-t border-slate-100 pt-4 sm:grid-cols-3">
-          <div className="rounded-md border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs">
-            <p className="text-[11px] uppercase tracking-wider text-slate-500">Motor Service Worker</p>
-            <p className="mt-0.5 font-mono font-semibold text-slate-900">
+        <div className="mt-5 grid grid-cols-1 gap-3 border-t border-slate-100 pt-4 sm:grid-cols-3 dark:border-[#D4AF37]/20">
+          <div className="rounded-md border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs dark:border-[#D4AF37]/20 dark:bg-[#0A100E]">
+            <p className="text-[11px] uppercase tracking-wider text-slate-500 dark:text-[#94A3B8]">Motor Service Worker</p>
+            <p className="mt-0.5 font-mono font-semibold text-slate-900 dark:text-[#F3F4F6]">
               {support.serviceWorkerReady
                 ? 'Ativo (showNotification PWA)'
                 : support.serviceWorkerAvailable
@@ -450,9 +450,9 @@ export function PwaNotificationsPanel({
             </p>
           </div>
 
-          <div className="rounded-md border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs">
-            <p className="text-[11px] uppercase tracking-wider text-slate-500">Modo de Execução</p>
-            <p className="mt-0.5 font-mono font-semibold text-slate-900">
+          <div className="rounded-md border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs dark:border-[#D4AF37]/20 dark:bg-[#0A100E]">
+            <p className="text-[11px] uppercase tracking-wider text-slate-500 dark:text-[#94A3B8]">Modo de Execução</p>
+            <p className="mt-0.5 font-mono font-semibold text-slate-900 dark:text-[#F3F4F6]">
               {support.isStandalone
                 ? 'PWA Instalado (Standalone)'
                 : support.isInIframe
@@ -461,20 +461,20 @@ export function PwaNotificationsPanel({
             </p>
           </div>
 
-          <div className="rounded-md border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs">
-            <p className="text-[11px] uppercase tracking-wider text-slate-500">
+          <div className="rounded-md border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs dark:border-[#D4AF37]/20 dark:bg-[#0A100E]">
+            <p className="text-[11px] uppercase tracking-wider text-slate-500 dark:text-[#94A3B8]">
               Voluntários &amp; Itens Críticos
             </p>
-            <p className="mt-0.5 font-mono font-semibold text-slate-900">
+            <p className="mt-0.5 font-mono font-semibold text-slate-900 dark:text-[#F3F4F6]">
               {volunteerApplications.length} voluntário(s) · {criticalItems.length} item(ns) crítico(s)
             </p>
           </div>
         </div>
 
         {support.isInIframe && support.permission !== 'granted' && (
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-md border border-amber-300 bg-amber-50 px-4 py-3 text-xs text-amber-950">
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-md border border-amber-300 bg-amber-50 px-4 py-3 text-xs text-amber-950 dark:border-[#E5C158]/30 dark:bg-[#451A03]/40 dark:text-[#FCD34D]">
             <div className="flex items-center gap-2">
-              <ShieldCheck className="h-4 w-4 shrink-0 text-amber-700" aria-hidden="true" />
+              <ShieldCheck className="h-4 w-4 shrink-0 text-amber-700 dark:text-[#E5C158]" aria-hidden="true" />
               <span>
                 Alguns navegadores bloqueiam solicitações de permissão dentro de quadros (iframe).
                 Para testar notificações nativas do sistema operacional, abra em nova guia.
@@ -484,7 +484,7 @@ export function PwaNotificationsPanel({
               href={typeof window !== 'undefined' ? window.location.href : '/'}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded bg-amber-900 px-3 py-1.5 text-[11px] font-semibold text-white hover:bg-amber-800"
+              className="inline-flex items-center gap-1.5 rounded bg-amber-900 px-3 py-1.5 text-[11px] font-semibold text-white hover:bg-amber-800 dark:bg-[#B45309] dark:hover:bg-[#92400E]"
             >
               <span>Abrir em nova guia</span>
               <ExternalLink className="h-3 w-3" aria-hidden="true" />
@@ -497,10 +497,10 @@ export function PwaNotificationsPanel({
             role={statusFeedback.type === 'error' ? 'alert' : 'status'}
             className={`mt-4 flex items-center gap-2 rounded-md border px-4 py-3 text-xs font-medium ${
               statusFeedback.type === 'success'
-                ? 'border-[#14532D]/30 bg-[#F0FDF4] text-[#14532D]'
+                ? 'border-[#14532D]/30 bg-[#F0FDF4] text-[#14532D] dark:border-[#6EE7B7]/30 dark:bg-[#14532D]/30 dark:text-[#6EE7B7]'
                 : statusFeedback.type === 'warning'
-                  ? 'border-amber-300 bg-amber-50 text-amber-900'
-                  : 'border-[#DC2626]/30 bg-[#FEF2F2] text-[#991B1B]'
+                  ? 'border-amber-300 bg-amber-50 text-amber-900 dark:border-[#E5C158]/30 dark:bg-[#451A03]/40 dark:text-[#FCD34D]'
+                  : 'border-[#DC2626]/30 bg-[#FEF2F2] text-[#991B1B] dark:border-[#FCA5A5]/30 dark:bg-[#450A0A]/50 dark:text-[#FCA5A5]'
             }`}
           >
             {statusFeedback.type === 'success' ? (
@@ -514,27 +514,27 @@ export function PwaNotificationsPanel({
       </div>
 
       {/* Automatic Stock Watcher Config */}
-      <div className="rounded-lg border border-slate-200 bg-white p-5">
+      <div className="rounded-lg border border-slate-200 bg-white p-5 dark:border-[#D4AF37]/25 dark:bg-[#131F1B]">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#9A3412]">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#9A3412] dark:text-[#FCA5A5]">
               Monitoramento Automático de Estoque Crítico
             </p>
-            <p className="mt-1 text-xs text-slate-600">
+            <p className="mt-1 text-xs text-slate-600 dark:text-[#94A3B8]">
               Quando ativado, o sistema dispara automaticamente uma notificação PWA sempre que novos
               itens essenciais do sopão atingirem nível igual ou inferior ao limite mínimo definido.
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-4">
-            <label className="flex items-center gap-2 text-xs font-medium text-slate-700">
+            <label className="flex items-center gap-2 text-xs font-medium text-slate-700 dark:text-[#CBD5E1]">
               <span>Limite crítico:</span>
               <select
                 value={settings.criticalStockThresholdPct}
                 onChange={(e) =>
                   onUpdateSettings({ criticalStockThresholdPct: Number(e.target.value) })
                 }
-                className="min-h-[36px] rounded border border-slate-300 bg-white px-2.5 font-mono text-xs"
+                className="min-h-[36px] rounded border border-slate-300 bg-white px-2.5 font-mono text-xs dark:border-[#D4AF37]/30 dark:bg-[#0A100E] dark:text-[#F3F4F6]"
               >
                 <option value={10}>≤ 10% da meta</option>
                 <option value={20}>≤ 20% da meta</option>
@@ -543,14 +543,14 @@ export function PwaNotificationsPanel({
               </select>
             </label>
 
-            <label className="inline-flex cursor-pointer items-center gap-2 rounded-md border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-800">
+            <label className="inline-flex cursor-pointer items-center gap-2 rounded-md border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-800 dark:border-[#D4AF37]/25 dark:bg-[#0A100E] dark:text-[#F3F4F6]">
               <input
                 type="checkbox"
                 checked={settings.autoStockEmergencyEnabled}
                 onChange={(e) =>
                   onUpdateSettings({ autoStockEmergencyEnabled: e.target.checked })
                 }
-                className="h-4 w-4 accent-[#14532D]"
+                className="h-4 w-4 accent-[#14532D] dark:accent-[#E5C158]"
               />
               <span>Alerta automático ativo</span>
             </label>
@@ -562,26 +562,26 @@ export function PwaNotificationsPanel({
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-12">
         <form
           onSubmit={(e) => void handleSubmitAlert(e)}
-          className="rounded-lg border border-slate-200 bg-white p-6 xl:col-span-7 space-y-5"
+          className="rounded-lg border border-slate-200 bg-white p-6 xl:col-span-7 space-y-5 dark:border-[#D4AF37]/25 dark:bg-[#131F1B]"
         >
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4 dark:border-[#D4AF37]/20">
             <div>
-              <h3 className="font-serif text-lg font-semibold text-slate-900">
+              <h3 className="font-serif text-lg font-semibold text-slate-900 dark:text-[#F3F4F6]">
                 Emitir Novo Alerta PWA
               </h3>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-slate-500 dark:text-[#94A3B8]">
                 Escolha o tipo de ocorrência e envie a notificação aos voluntários.
               </p>
             </div>
 
-            <div className="inline-flex rounded-md bg-slate-100 p-1">
+            <div className="inline-flex rounded-md bg-slate-100 p-1 dark:bg-[#0A100E] dark:border dark:border-[#D4AF37]/20">
               <button
                 type="button"
                 onClick={() => setComposerMode('work_shift')}
                 className={`inline-flex cursor-pointer items-center gap-1.5 rounded px-3 py-1.5 text-xs font-semibold transition-colors ${
                   composerMode === 'work_shift'
-                    ? 'bg-[#14532D] text-white shadow-sm'
-                    : 'text-slate-700 hover:text-slate-900'
+                    ? 'bg-[#14532D] text-white shadow-sm dark:bg-[#1B4332]'
+                    : 'text-slate-700 hover:text-slate-900 dark:text-[#94A3B8] dark:hover:text-[#F3F4F6]'
                 }`}
               >
                 <CalendarClock className="h-3.5 w-3.5" aria-hidden="true" />
@@ -593,7 +593,7 @@ export function PwaNotificationsPanel({
                 className={`inline-flex cursor-pointer items-center gap-1.5 rounded px-3 py-1.5 text-xs font-semibold transition-colors ${
                   composerMode === 'stock_emergency'
                     ? 'bg-[#9A3412] text-white shadow-sm'
-                    : 'text-slate-700 hover:text-slate-900'
+                    : 'text-slate-700 hover:text-slate-900 dark:text-[#94A3B8] dark:hover:text-[#F3F4F6]'
                 }`}
               >
                 <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />
@@ -608,7 +608,7 @@ export function PwaNotificationsPanel({
                 <div>
                   <label
                     htmlFor="pwa-shift-role"
-                    className="block text-xs font-semibold text-slate-700"
+                    className="block text-xs font-semibold text-slate-700 dark:text-[#CBD5E1]"
                   >
                     Frente de Trabalho
                   </label>
@@ -616,7 +616,7 @@ export function PwaNotificationsPanel({
                     id="pwa-shift-role"
                     value={selectedRoleId}
                     onChange={(e) => handleRoleChange(e.target.value)}
-                    className="mt-1 min-h-[40px] w-full rounded border border-slate-300 bg-white px-3 text-xs text-slate-900"
+                    className="mt-1 min-h-[40px] w-full rounded border border-slate-300 bg-white px-3 text-xs text-slate-900 dark:border-[#D4AF37]/30 dark:bg-[#0A100E] dark:text-[#F3F4F6]"
                   >
                     {VOLUNTEER_ROLES.map((role) => (
                       <option key={role.id} value={role.id}>
@@ -630,7 +630,7 @@ export function PwaNotificationsPanel({
                 <div>
                   <label
                     htmlFor="pwa-shift-scope"
-                    className="block text-xs font-semibold text-slate-700"
+                    className="block text-xs font-semibold text-slate-700 dark:text-[#CBD5E1]"
                   >
                     Público-alvo da Notificação
                   </label>
@@ -638,7 +638,7 @@ export function PwaNotificationsPanel({
                     id="pwa-shift-scope"
                     value={shiftAudienceScope}
                     onChange={(e) => setShiftAudienceScope(e.target.value as 'all' | 'role')}
-                    className="mt-1 min-h-[40px] w-full rounded border border-slate-300 bg-white px-3 text-xs text-slate-900"
+                    className="mt-1 min-h-[40px] w-full rounded border border-slate-300 bg-white px-3 text-xs text-slate-900 dark:border-[#D4AF37]/30 dark:bg-[#0A100E] dark:text-[#F3F4F6]"
                   >
                     <option value="all">
                       Todos os voluntários inscritos ({volunteerApplications.length})
@@ -659,7 +659,7 @@ export function PwaNotificationsPanel({
                 <div>
                   <label
                     htmlFor="pwa-shift-date"
-                    className="block text-xs font-semibold text-slate-700"
+                    className="block text-xs font-semibold text-slate-700 dark:text-[#CBD5E1]"
                   >
                     Data da Escala
                   </label>
@@ -669,13 +669,13 @@ export function PwaNotificationsPanel({
                     required
                     value={shiftDate}
                     onChange={(e) => setShiftDate(e.target.value)}
-                    className="mt-1 min-h-[40px] w-full rounded border border-slate-300 px-3 font-mono text-xs"
+                    className="mt-1 min-h-[40px] w-full rounded border border-slate-300 bg-white px-3 font-mono text-xs text-slate-900 dark:border-[#D4AF37]/30 dark:bg-[#0A100E] dark:text-[#F3F4F6]"
                   />
                 </div>
                 <div>
                   <label
                     htmlFor="pwa-shift-time"
-                    className="block text-xs font-semibold text-slate-700"
+                    className="block text-xs font-semibold text-slate-700 dark:text-[#CBD5E1]"
                   >
                     Horário / Turno
                   </label>
@@ -685,13 +685,13 @@ export function PwaNotificationsPanel({
                     required
                     value={shiftTime}
                     onChange={(e) => setShiftTime(e.target.value)}
-                    className="mt-1 min-h-[40px] w-full rounded border border-slate-300 px-3 text-xs"
+                    className="mt-1 min-h-[40px] w-full rounded border border-slate-300 bg-white px-3 text-xs text-slate-900 dark:border-[#D4AF37]/30 dark:bg-[#0A100E] dark:text-[#F3F4F6]"
                   />
                 </div>
                 <div>
                   <label
                     htmlFor="pwa-shift-spots"
-                    className="block text-xs font-semibold text-slate-700"
+                    className="block text-xs font-semibold text-slate-700 dark:text-[#CBD5E1]"
                   >
                     Voluntários necessários
                   </label>
@@ -701,7 +701,7 @@ export function PwaNotificationsPanel({
                     min={1}
                     value={spotsNeeded}
                     onChange={(e) => setSpotsNeeded(e.target.value)}
-                    className="mt-1 min-h-[40px] w-full rounded border border-slate-300 px-3 font-mono text-xs"
+                    className="mt-1 min-h-[40px] w-full rounded border border-slate-300 bg-white px-3 font-mono text-xs text-slate-900 dark:border-[#D4AF37]/30 dark:bg-[#0A100E] dark:text-[#F3F4F6]"
                   />
                 </div>
               </div>
@@ -710,7 +710,7 @@ export function PwaNotificationsPanel({
                 <div className="sm:col-span-2">
                   <label
                     htmlFor="pwa-shift-location"
-                    className="block text-xs font-semibold text-slate-700"
+                    className="block text-xs font-semibold text-slate-700 dark:text-[#CBD5E1]"
                   >
                     Local da Atividade
                   </label>
@@ -720,14 +720,14 @@ export function PwaNotificationsPanel({
                     required
                     value={shiftLocation}
                     onChange={(e) => setShiftLocation(e.target.value)}
-                    className="mt-1 min-h-[40px] w-full rounded border border-slate-300 px-3 text-xs"
+                    className="mt-1 min-h-[40px] w-full rounded border border-slate-300 bg-white px-3 text-xs text-slate-900 dark:border-[#D4AF37]/30 dark:bg-[#0A100E] dark:text-[#F3F4F6]"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="pwa-shift-priority"
-                    className="block text-xs font-semibold text-slate-700"
+                    className="block text-xs font-semibold text-slate-700 dark:text-[#CBD5E1]"
                   >
                     Prioridade
                   </label>
@@ -735,7 +735,7 @@ export function PwaNotificationsPanel({
                     id="pwa-shift-priority"
                     value={shiftPriority}
                     onChange={(e) => setShiftPriority(e.target.value as VolunteerAlertPriority)}
-                    className="mt-1 min-h-[40px] w-full rounded border border-slate-300 bg-white px-3 text-xs"
+                    className="mt-1 min-h-[40px] w-full rounded border border-slate-300 bg-white px-3 text-xs text-slate-900 dark:border-[#D4AF37]/30 dark:bg-[#0A100E] dark:text-[#F3F4F6]"
                   >
                     <option value="normal">Normal</option>
                     <option value="urgente">Urgente</option>
@@ -746,7 +746,7 @@ export function PwaNotificationsPanel({
               <div>
                 <label
                   htmlFor="pwa-shift-title"
-                  className="block text-xs font-semibold text-slate-700"
+                  className="block text-xs font-semibold text-slate-700 dark:text-[#CBD5E1]"
                 >
                   Título da Notificação *
                 </label>
@@ -756,14 +756,14 @@ export function PwaNotificationsPanel({
                   required
                   value={shiftTitle}
                   onChange={(e) => setShiftTitle(e.target.value)}
-                  className="mt-1 min-h-[40px] w-full rounded border border-slate-300 px-3 text-sm"
+                  className="mt-1 min-h-[40px] w-full rounded border border-slate-300 bg-white px-3 text-sm text-slate-900 dark:border-[#D4AF37]/30 dark:bg-[#0A100E] dark:text-[#F3F4F6]"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="pwa-shift-message"
-                  className="block text-xs font-semibold text-slate-700"
+                  className="block text-xs font-semibold text-slate-700 dark:text-[#CBD5E1]"
                 >
                   Mensagem aos Voluntários *
                 </label>
@@ -773,14 +773,14 @@ export function PwaNotificationsPanel({
                   required
                   value={shiftMessage}
                   onChange={(e) => setShiftMessage(e.target.value)}
-                  className="mt-1 w-full rounded border border-slate-300 p-3 text-xs leading-relaxed"
+                  className="mt-1 w-full rounded border border-slate-300 bg-white p-3 text-xs leading-relaxed text-slate-900 dark:border-[#D4AF37]/30 dark:bg-[#0A100E] dark:text-[#F3F4F6]"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={isSending}
-                className="inline-flex min-h-[42px] w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-[#14532D] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#0F3F22] disabled:opacity-60"
+                className="inline-flex min-h-[42px] w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-[#14532D] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#0F3F22] disabled:opacity-60 dark:bg-[#1B4332] dark:hover:bg-[#2D6A4F]"
               >
                 <BellRing className="h-4 w-4" aria-hidden="true" />
                 <span>
@@ -794,7 +794,7 @@ export function PwaNotificationsPanel({
             <div className="space-y-4">
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <label className="text-xs font-semibold text-slate-700">
+                  <label className="text-xs font-semibold text-slate-700 dark:text-[#CBD5E1]">
                     Selecione os insumos em emergência de estoque ({selectedProductIds.length}{' '}
                     selecionado(s))
                   </label>
@@ -803,13 +803,13 @@ export function PwaNotificationsPanel({
                     onClick={() =>
                       setSelectedProductIds(criticalItems.map((c) => c.product.id))
                     }
-                    className="cursor-pointer text-[11px] font-semibold text-[#9A3412] hover:underline"
+                    className="cursor-pointer text-[11px] font-semibold text-[#9A3412] hover:underline dark:text-[#FCA5A5]"
                   >
                     Marcar todos os críticos ({criticalItems.length})
                   </button>
                 </div>
 
-                <div className="mt-2 max-h-48 divide-y divide-slate-100 overflow-y-auto rounded-md border border-slate-200 bg-slate-50 px-3">
+                <div className="mt-2 max-h-48 divide-y divide-slate-100 overflow-y-auto rounded-md border border-slate-200 bg-slate-50 px-3 dark:divide-[#D4AF37]/15 dark:border-[#D4AF37]/20 dark:bg-[#0A100E]">
                   {products
                     .filter((p) => p.active)
                     .map((prod) => {
@@ -831,16 +831,16 @@ export function PwaNotificationsPanel({
                               onChange={() => toggleProductSelection(prod.id)}
                               className="h-4 w-4 shrink-0 accent-[#9A3412]"
                             />
-                            <span className="truncate font-medium text-slate-800">
+                            <span className="truncate font-medium text-slate-800 dark:text-[#F3F4F6]">
                               {prod.name}
                             </span>
                           </span>
                           <span className="flex items-center gap-2 shrink-0">
-                            <span className="font-mono text-[11px] tabular-nums text-slate-600">
+                            <span className="font-mono text-[11px] tabular-nums text-slate-600 dark:text-[#94A3B8]">
                               {prod.receivedQty}/{prod.targetQty} {prod.unit}
                             </span>
                             {isCritical && (
-                              <span className="rounded bg-[#FEF2F2] px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[#991B1B]">
+                              <span className="rounded bg-[#FEF2F2] px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[#991B1B] dark:bg-[#450A0A]/50 dark:text-[#FCA5A5]">
                                 {pct}%
                               </span>
                             )}
@@ -855,7 +855,7 @@ export function PwaNotificationsPanel({
                 <div className="sm:col-span-2">
                   <label
                     htmlFor="pwa-stock-title"
-                    className="block text-xs font-semibold text-slate-700"
+                    className="block text-xs font-semibold text-slate-700 dark:text-[#CBD5E1]"
                   >
                     Título do Alerta de Emergência *
                   </label>
@@ -865,14 +865,14 @@ export function PwaNotificationsPanel({
                     required
                     value={stockTitle}
                     onChange={(e) => setStockTitle(e.target.value)}
-                    className="mt-1 min-h-[40px] w-full rounded border border-slate-300 px-3 text-sm"
+                    className="mt-1 min-h-[40px] w-full rounded border border-slate-300 bg-white px-3 text-sm text-slate-900 dark:border-[#D4AF37]/30 dark:bg-[#0A100E] dark:text-[#F3F4F6]"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="pwa-stock-priority"
-                    className="block text-xs font-semibold text-slate-700"
+                    className="block text-xs font-semibold text-slate-700 dark:text-[#CBD5E1]"
                   >
                     Nível de Urgência
                   </label>
@@ -880,7 +880,7 @@ export function PwaNotificationsPanel({
                     id="pwa-stock-priority"
                     value={stockPriority}
                     onChange={(e) => setStockPriority(e.target.value as VolunteerAlertPriority)}
-                    className="mt-1 min-h-[40px] w-full rounded border border-slate-300 bg-white px-3 text-xs"
+                    className="mt-1 min-h-[40px] w-full rounded border border-slate-300 bg-white px-3 text-xs text-slate-900 dark:border-[#D4AF37]/30 dark:bg-[#0A100E] dark:text-[#F3F4F6]"
                   >
                     <option value="critica">Emergência Crítica</option>
                     <option value="urgente">Urgente</option>
@@ -891,7 +891,7 @@ export function PwaNotificationsPanel({
               <div>
                 <label
                   htmlFor="pwa-stock-message"
-                  className="block text-xs font-semibold text-slate-700"
+                  className="block text-xs font-semibold text-slate-700 dark:text-[#CBD5E1]"
                 >
                   Orientação aos Voluntários *
                 </label>
@@ -901,7 +901,7 @@ export function PwaNotificationsPanel({
                   required
                   value={stockMessage}
                   onChange={(e) => setStockMessage(e.target.value)}
-                  className="mt-1 w-full rounded border border-slate-300 p-3 text-xs leading-relaxed"
+                  className="mt-1 w-full rounded border border-slate-300 bg-white p-3 text-xs leading-relaxed text-slate-900 dark:border-[#D4AF37]/30 dark:bg-[#0A100E] dark:text-[#F3F4F6]"
                 />
               </div>
 
@@ -923,21 +923,21 @@ export function PwaNotificationsPanel({
 
         {/* Right Side: Critical Stock Radar & Target Volunteers */}
         <div className="space-y-5 xl:col-span-5">
-          <div className="rounded-lg border border-slate-200 bg-white p-5">
-            <div className="flex items-center justify-between gap-2 border-b border-slate-100 pb-3">
+          <div className="rounded-lg border border-slate-200 bg-white p-5 dark:border-[#D4AF37]/25 dark:bg-[#131F1B]">
+            <div className="flex items-center justify-between gap-2 border-b border-slate-100 pb-3 dark:border-[#D4AF37]/20">
               <div className="flex items-center gap-2">
-                <Package className="h-4 w-4 text-[#9A3412]" aria-hidden="true" />
-                <h3 className="font-serif text-base font-semibold text-slate-900">
+                <Package className="h-4 w-4 text-[#9A3412] dark:text-[#FCA5A5]" aria-hidden="true" />
+                <h3 className="font-serif text-base font-semibold text-slate-900 dark:text-[#F3F4F6]">
                   Radar de Estoque Crítico ({criticalItems.length})
                 </h3>
               </div>
-              <span className="font-mono text-[11px] text-slate-500">
+              <span className="font-mono text-[11px] text-slate-500 dark:text-[#94A3B8]">
                 Meta ≤ {settings.criticalStockThresholdPct}%
               </span>
             </div>
 
             {criticalItems.length === 0 ? (
-              <p className="py-6 text-center text-xs text-slate-500">
+              <p className="py-6 text-center text-xs text-slate-500 dark:text-[#94A3B8]">
                 Nenhum item ativo abaixo de {settings.criticalStockThresholdPct}% da meta no momento.
               </p>
             ) : (
@@ -945,21 +945,21 @@ export function PwaNotificationsPanel({
                 {criticalItems.map(({ product, percentOfTarget, severity }) => (
                   <li
                     key={product.id}
-                    className="flex items-center justify-between gap-3 rounded-md border border-slate-200 bg-slate-50 px-3 py-2 text-xs"
+                    className="flex items-center justify-between gap-3 rounded-md border border-slate-200 bg-slate-50 px-3 py-2 text-xs dark:border-[#D4AF37]/20 dark:bg-[#0A100E]"
                   >
                     <div className="min-w-0">
-                      <p className="truncate font-medium text-slate-900">{product.name}</p>
-                      <p className="text-[11px] text-slate-500">{product.category}</p>
+                      <p className="truncate font-medium text-slate-900 dark:text-[#F3F4F6]">{product.name}</p>
+                      <p className="text-[11px] text-slate-500 dark:text-[#94A3B8]">{product.category}</p>
                     </div>
                     <div className="text-right shrink-0">
-                      <p className="font-mono font-semibold tabular-nums text-slate-900">
+                      <p className="font-mono font-semibold tabular-nums text-slate-900 dark:text-[#F3F4F6]">
                         {product.receivedQty}/{product.targetQty} {product.unit}
                       </p>
                       <span
                         className={`inline-block rounded px-1.5 py-0.5 font-mono text-[10px] font-semibold ${
                           severity === 'critica'
-                            ? 'bg-[#FEF2F2] text-[#991B1B]'
-                            : 'bg-amber-50 text-amber-800'
+                            ? 'bg-[#FEF2F2] text-[#991B1B] dark:bg-[#450A0A]/50 dark:text-[#FCA5A5]'
+                            : 'bg-amber-50 text-amber-800 dark:bg-[#451A03]/50 dark:text-[#FCD34D]'
                         }`}
                       >
                         {severity === 'critica' ? 'Crítico' : 'Baixo'} · {percentOfTarget}%
@@ -971,31 +971,31 @@ export function PwaNotificationsPanel({
             )}
           </div>
 
-          <div className="rounded-lg border border-slate-200 bg-white p-5">
-            <div className="flex items-center justify-between gap-2 border-b border-slate-100 pb-3">
+          <div className="rounded-lg border border-slate-200 bg-white p-5 dark:border-[#D4AF37]/25 dark:bg-[#131F1B]">
+            <div className="flex items-center justify-between gap-2 border-b border-slate-100 pb-3 dark:border-[#D4AF37]/20">
               <div className="flex items-center gap-2">
-                <Users className="h-4 w-4 text-[#14532D]" aria-hidden="true" />
-                <h3 className="font-serif text-base font-semibold text-slate-900">
+                <Users className="h-4 w-4 text-[#14532D] dark:text-[#6EE7B7]" aria-hidden="true" />
+                <h3 className="font-serif text-base font-semibold text-slate-900 dark:text-[#F3F4F6]">
                   Voluntários Inscritos ({volunteerApplications.length})
                 </h3>
               </div>
-              <span className="text-[11px] text-slate-500">Alcance do alerta</span>
+              <span className="text-[11px] text-slate-500 dark:text-[#94A3B8]">Alcance do alerta</span>
             </div>
 
             {volunteerApplications.length === 0 ? (
-              <p className="py-5 text-xs text-slate-500">
+              <p className="py-5 text-xs text-slate-500 dark:text-[#94A3B8]">
                 Nenhuma inscrição registrada localmente ainda. Os alertas ficam disponíveis no
                 Portal de Voluntariado e são notificados via PWA aos dispositivos inscritos.
               </p>
             ) : (
-              <ul className="mt-3 max-h-48 divide-y divide-slate-100 overflow-y-auto text-xs">
+              <ul className="mt-3 max-h-48 divide-y divide-slate-100 overflow-y-auto text-xs dark:divide-[#D4AF37]/15">
                 {volunteerApplications.slice(0, 8).map((v) => (
                   <li key={v.id} className="flex items-center justify-between gap-2 py-2">
                     <div className="min-w-0">
-                      <p className="truncate font-medium text-slate-900">{v.fullName}</p>
-                      <p className="truncate text-[11px] text-slate-500">{v.roleTitle}</p>
+                      <p className="truncate font-medium text-slate-900 dark:text-[#F3F4F6]">{v.fullName}</p>
+                      <p className="truncate text-[11px] text-slate-500 dark:text-[#94A3B8]">{v.roleTitle}</p>
                     </div>
-                    <span className="font-mono text-[11px] text-slate-600 shrink-0">
+                    <span className="font-mono text-[11px] text-slate-600 shrink-0 dark:text-[#CBD5E1]">
                       {v.phone}
                     </span>
                   </li>
@@ -1007,19 +1007,19 @@ export function PwaNotificationsPanel({
       </div>
 
       {/* Dispatched Alerts History */}
-      <div className="rounded-lg border border-slate-200 bg-white p-6">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+      <div className="rounded-lg border border-slate-200 bg-white p-6 dark:border-[#D4AF37]/25 dark:bg-[#131F1B]">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4 dark:border-[#D4AF37]/20">
           <div>
-            <h3 className="font-serif text-lg font-semibold text-slate-900">
+            <h3 className="font-serif text-lg font-semibold text-slate-900 dark:text-[#F3F4F6]">
               Histórico de Notificações PWA Disparadas ({alerts.length})
             </h3>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-slate-500 dark:text-[#94A3B8]">
               Registro de convocações de escalas e emergências de estoque enviadas pelo painel.
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <div className="flex items-center gap-1 rounded-md bg-slate-100 p-1">
+            <div className="flex items-center gap-1 rounded-md bg-slate-100 p-1 dark:bg-[#0A100E] dark:border dark:border-[#D4AF37]/20">
               {(
                 [
                   ['all', 'Todos'],
@@ -1033,8 +1033,8 @@ export function PwaNotificationsPanel({
                   onClick={() => setHistoryFilter(key)}
                   className={`cursor-pointer rounded px-2.5 py-1 text-xs font-medium ${
                     historyFilter === key
-                      ? 'bg-white text-slate-900 shadow-sm'
-                      : 'text-slate-600 hover:text-slate-900'
+                      ? 'bg-white text-slate-900 shadow-sm dark:bg-[#1B4332] dark:text-white'
+                      : 'text-slate-600 hover:text-slate-900 dark:text-[#94A3B8] dark:hover:text-[#F3F4F6]'
                   }`}
                 >
                   {label}
@@ -1046,7 +1046,7 @@ export function PwaNotificationsPanel({
               <button
                 type="button"
                 onClick={onClearAlerts}
-                className="cursor-pointer rounded border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-50 hover:text-[#DC2626]"
+                className="cursor-pointer rounded border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-50 hover:text-[#DC2626] dark:border-[#D4AF37]/30 dark:bg-[#0A100E] dark:text-[#CBD5E1] dark:hover:bg-[#450A0A]/40 dark:hover:text-[#FCA5A5]"
               >
                 Limpar histórico
               </button>
@@ -1055,7 +1055,7 @@ export function PwaNotificationsPanel({
         </div>
 
         {filteredAlerts.length === 0 ? (
-          <div className="py-10 text-center text-xs text-slate-500">
+          <div className="py-10 text-center text-xs text-slate-500 dark:text-[#94A3B8]">
             Nenhum alerta PWA disparado para este filtro ainda. Utilize o formulário acima para
             notificar os voluntários.
           </div>
@@ -1068,8 +1068,8 @@ export function PwaNotificationsPanel({
                   key={alert.id}
                   className={`rounded-lg border p-4 ${
                     isEmergency
-                      ? 'border-[#9A3412]/30 bg-[#FFF7ED]/50'
-                      : 'border-slate-200 bg-slate-50/70'
+                      ? 'border-[#9A3412]/30 bg-[#FFF7ED]/50 dark:border-[#FCA5A5]/30 dark:bg-[#450A0A]/40'
+                      : 'border-slate-200 bg-slate-50/70 dark:border-[#D4AF37]/20 dark:bg-[#0A100E]'
                   }`}
                 >
                   <div className="flex flex-wrap items-start justify-between gap-3">
@@ -1087,8 +1087,8 @@ export function PwaNotificationsPanel({
                         <span
                           className={`rounded border px-2 py-0.5 font-mono font-medium ${
                             alert.deliveredNative
-                              ? 'border-[#14532D]/30 bg-[#F0FDF4] text-[#14532D]'
-                              : 'border-amber-300 bg-amber-50 text-amber-800'
+                              ? 'border-[#14532D]/30 bg-[#F0FDF4] text-[#14532D] dark:border-[#6EE7B7]/30 dark:bg-[#14532D]/30 dark:text-[#6EE7B7]'
+                              : 'border-amber-300 bg-amber-50 text-amber-800 dark:border-[#E5C158]/30 dark:bg-[#451A03]/40 dark:text-[#FCD34D]'
                           }`}
                         >
                           {alert.deliveryChannel === 'service-worker'
@@ -1097,34 +1097,34 @@ export function PwaNotificationsPanel({
                               ? 'Notification API'
                               : 'Feed Portal PWA'}
                         </span>
-                        <span className="font-mono text-slate-500">{alert.createdAt}</span>
-                        <span className="text-slate-500">· Por {alert.createdBy}</span>
+                        <span className="font-mono text-slate-500 dark:text-[#94A3B8]">{alert.createdAt}</span>
+                        <span className="text-slate-500 dark:text-[#94A3B8]">· Por {alert.createdBy}</span>
                       </div>
 
-                      <h4 className="font-serif text-base font-semibold text-slate-900">
+                      <h4 className="font-serif text-base font-semibold text-slate-900 dark:text-[#F3F4F6]">
                         {alert.title}
                       </h4>
-                      <p className="text-xs leading-relaxed text-slate-700">{alert.message}</p>
+                      <p className="text-xs leading-relaxed text-slate-700 dark:text-[#CBD5E1]">{alert.message}</p>
 
-                      <div className="flex flex-wrap gap-x-4 gap-y-1 pt-1 text-[11px] text-slate-600">
+                      <div className="flex flex-wrap gap-x-4 gap-y-1 pt-1 text-[11px] text-slate-600 dark:text-[#94A3B8]">
                         {alert.shiftRole && (
                           <span>
-                            <strong>Frente:</strong> {alert.shiftRole}
+                            <strong className="dark:text-[#CBD5E1]">Frente:</strong> {alert.shiftRole}
                           </span>
                         )}
                         {(alert.shiftDate || alert.shiftTime) && (
                           <span>
-                            <strong>Agenda:</strong>{' '}
+                            <strong className="dark:text-[#CBD5E1]">Agenda:</strong>{' '}
                             {[alert.shiftDate, alert.shiftTime].filter(Boolean).join(' · ')}
                           </span>
                         )}
                         {alert.location && (
                           <span>
-                            <strong>Local:</strong> {alert.location}
+                            <strong className="dark:text-[#CBD5E1]">Local:</strong> {alert.location}
                           </span>
                         )}
                         <span>
-                          <strong>Público:</strong> {alert.targetAudienceLabel} (
+                          <strong className="dark:text-[#CBD5E1]">Público:</strong> {alert.targetAudienceLabel} (
                           {alert.targetVolunteersCount})
                         </span>
                       </div>
@@ -1134,7 +1134,7 @@ export function PwaNotificationsPanel({
                       <button
                         type="button"
                         onClick={() => void handleResend(alert.id)}
-                        className="inline-flex cursor-pointer items-center gap-1 rounded border border-[#14532D] bg-white px-2.5 py-1.5 text-[11px] font-semibold text-[#14532D] hover:bg-[#F0FDF4]"
+                        className="inline-flex cursor-pointer items-center gap-1 rounded border border-[#14532D] bg-white px-2.5 py-1.5 text-[11px] font-semibold text-[#14532D] hover:bg-[#F0FDF4] dark:border-[#6EE7B7]/40 dark:bg-[#131F1B] dark:text-[#6EE7B7] dark:hover:bg-[#1A2923]"
                       >
                         <BellRing className="h-3 w-3" aria-hidden="true" />
                         <span>Reenviar PWA</span>
@@ -1154,7 +1154,7 @@ export function PwaNotificationsPanel({
                         type="button"
                         onClick={() => onRemoveAlert(alert.id)}
                         aria-label={`Remover alerta ${alert.title}`}
-                        className="cursor-pointer rounded p-1.5 text-slate-400 hover:bg-white hover:text-[#DC2626]"
+                        className="cursor-pointer rounded p-1.5 text-slate-400 hover:bg-white hover:text-[#DC2626] dark:text-[#94A3B8] dark:hover:bg-[#450A0A]/50 dark:hover:text-[#FCA5A5]"
                       >
                         <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                       </button>

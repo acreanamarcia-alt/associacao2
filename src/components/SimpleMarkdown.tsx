@@ -19,14 +19,14 @@ function renderInline(text: string): ReactNode[] {
           href={match[3]}
           target="_blank"
           rel="noopener noreferrer"
-          className="font-medium text-[#14532D] underline underline-offset-2 hover:text-[#0F3F22]"
+          className="font-medium text-[#14532D] underline underline-offset-2 hover:text-[#0F3F22] dark:text-[#6EE7B7] dark:hover:text-[#A7F3D0]"
         >
           {match[2]}
         </a>
       );
     } else if (match[4]) {
       parts.push(
-        <strong key={`bold-${keyIdx++}`} className="font-semibold text-[#1C1917]">
+        <strong key={`bold-${keyIdx++}`} className="font-semibold text-[#1C1917] dark:text-[#F3F4F6]">
           {match[4]}
         </strong>
       );
@@ -39,7 +39,7 @@ function renderInline(text: string): ReactNode[] {
           href={cleanUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="break-all font-medium text-[#14532D] underline underline-offset-2 hover:text-[#0F3F22]"
+          className="break-all font-medium text-[#14532D] underline underline-offset-2 hover:text-[#0F3F22] dark:text-[#6EE7B7] dark:hover:text-[#A7F3D0]"
         >
           {cleanUrl}
         </a>
@@ -70,7 +70,7 @@ export function SimpleMarkdown({ content }: { content: string }) {
       blocks.push(
         <ol
           key={`ol-${keyCounter++}`}
-          className="my-2.5 list-decimal space-y-1.5 pl-5 text-sm leading-relaxed text-[#44403C]"
+          className="my-2.5 list-decimal space-y-1.5 pl-5 text-sm leading-relaxed text-[#44403C] dark:text-[#CBD5E1]"
         >
           {listItems.map((item, idx) => (
             <li key={idx}>{renderInline(item)}</li>
@@ -81,7 +81,7 @@ export function SimpleMarkdown({ content }: { content: string }) {
       blocks.push(
         <ul
           key={`ul-${keyCounter++}`}
-          className="my-2.5 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-[#44403C]"
+          className="my-2.5 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-[#44403C] dark:text-[#CBD5E1]"
         >
           {listItems.map((item, idx) => (
             <li key={idx}>{renderInline(item)}</li>
@@ -101,7 +101,7 @@ export function SimpleMarkdown({ content }: { content: string }) {
 
     if (/^---+$/.test(line)) {
       flushList();
-      blocks.push(<hr key={`hr-${keyCounter++}`} className="my-5 border-[#E2DDD3]" />);
+      blocks.push(<hr key={`hr-${keyCounter++}`} className="my-5 border-[#E2DDD3] dark:border-[#D4AF37]/20" />);
       continue;
     }
 
@@ -111,7 +111,7 @@ export function SimpleMarkdown({ content }: { content: string }) {
       blocks.push(
         <h4
           key={`h-${keyCounter++}`}
-          className="mt-5 mb-2 font-serif text-lg font-semibold text-[#1C1917]"
+          className="mt-5 mb-2 font-serif text-lg font-semibold text-[#1C1917] dark:text-[#F3F4F6]"
         >
           {renderInline(headingMatch[2])}
         </h4>
@@ -137,7 +137,7 @@ export function SimpleMarkdown({ content }: { content: string }) {
 
     flushList();
     blocks.push(
-      <p key={`p-${keyCounter++}`} className="my-2 text-sm leading-relaxed text-[#44403C]">
+      <p key={`p-${keyCounter++}`} className="my-2 text-sm leading-relaxed text-[#44403C] dark:text-[#CBD5E1]">
         {renderInline(line)}
       </p>
     );

@@ -47,7 +47,7 @@ export function WhatsAppButton({
         target="_blank"
         rel="noopener noreferrer"
         aria-label={`${t.whatsapp.inlineTitle} (${INSTITUTION_PROFILE.phoneDisplay})`}
-        className={`group fixed right-4 bottom-4 z-40 inline-flex items-center gap-2 rounded-full bg-[#25D366] py-1.5 pr-2 pl-4 text-white shadow-lg ring-2 ring-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#1EBE57] hover:shadow-xl sm:right-6 sm:bottom-6 ${className}`}
+        className={`group fixed right-4 bottom-4 z-40 inline-flex items-center gap-2 rounded-full bg-[#25D366] py-1.5 pr-2 pl-4 text-white shadow-lg ring-2 ring-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#1EBE57] hover:shadow-xl sm:right-6 sm:bottom-6 dark:ring-[#E5C158]/50 dark:shadow-black/50 ${className}`}
       >
         <span className="text-left leading-tight">
           <span className="block text-xs font-bold tracking-tight">{t.whatsapp.floatingLine1}</span>

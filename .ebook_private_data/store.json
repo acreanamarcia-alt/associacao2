@@ -1,0 +1,90 @@
+{
+  "sessionSecret": "b590dca13d74fcd7d8b4eaa405d5b96199bbb0e1cf15a15d5e6522c6ebc1614b",
+  "vapidKeys": {
+    "publicKey": "BNPl4_vSDQOMKyVwmLvFBat5pFKgn4ZFBpw9SHDXdluYG7v9htFR835vEKyJQtDLP9Y8YIkWPNNkNaf5Xd0ZOFE",
+    "privateKey": "KkKklG7qBaxjPy3DmcAKib3JwFPO-Vc-YSFbFpt1RbY",
+    "subject": "mailto:contato@edicaodigital.com.br"
+  },
+  "adminAuth": {
+    "email": "admin@ebookdigital.com.br",
+    "passwordHash": "86dff33314364e0979b750db568953ac:26b98a8b6b60dea2e16c389822289339541f3e90a50a97aec01b20c773dc47206cf0c70dffa7427f076fafe5a3ea7b259a0dd2fa241def4ecd10761a886463cf",
+    "updatedAt": "2026-11-29T13:37:15.174Z"
+  },
+  "catalog": {
+    "title": "[INSERIR TÍTULO DO E-BOOK] — Edição Digital Completa + Áudio",
+    "subtitle": "Conteúdo prático em formato PDF e versão em áudio para ler no celular, computador ou escutar em qualquer lugar.",
+    "author": "Edição Oficial · Autor Editável no Painel",
+    "description": "[INSERIR DESCRIÇÃO E BENEFÍCIOS] — Apresente aqui a transformação central do seu e-book, para quem ele foi criado e como a versão em PDF somada ao áudio acelera a leitura e a aplicação prática no dia a dia. Todo este texto, título, benefícios, capa e arquivos podem ser personalizados no Painel Administrativo.",
+    "benefits": [
+      "Acesso imediato à versão completa em PDF após a confirmação do Pix, compatível com celular, tablet e computador.",
+      "Versão em áudio inclusa para escutar no trânsito, caminhando ou durante a rotina diária.",
+      "Código de compra exclusivo enviado por e-mail para recuperar ou acessar o conteúdo quando quiser.",
+      "Conteúdo direto ao ponto, organizado em capítulos objetivos para aplicação prática.",
+      "Área do comprador segura com leitura integrada, download do PDF e espaço para avaliações."
+    ],
+    "chapters": [
+      {
+        "id": "cap-1",
+        "number": "01",
+        "title": "Fundamentos e Clareza Inicial",
+        "summary": "Conceitos essenciais explicados de forma simples e aplicável desde a primeira página."
+      },
+      {
+        "id": "cap-2",
+        "number": "02",
+        "title": "Método Passo a Passo",
+        "summary": "Estrutura prática para organizar decisões, evitar erros comuns e manter consistência."
+      },
+      {
+        "id": "cap-3",
+        "number": "03",
+        "title": "Guia de Áudio e Revisão Rápida",
+        "summary": "Resumo guiado acompanhado pela versão em áudio para fixação contínua do aprendizado."
+      }
+    ],
+    "priceCents": 1500,
+    "coverFileName": null,
+    "coverUpdatedAt": null,
+    "pdfFileName": "default-ebook.pdf",
+    "pdfOriginalName": "ebook-edicao-digital.pdf",
+    "pdfSizeBytes": 1179,
+    "audioFileName": "default-audio.wav",
+    "audioOriginalName": "ebook-versao-em-audio.wav",
+    "audioSizeBytes": 176444,
+    "audioMimeType": "audio/wav",
+    "faq": [
+      {
+        "id": "faq-1",
+        "question": "Como recebo o e-book e o áudio após pagar o Pix?",
+        "answer": "Assim que o provedor confirmar o pagamento do Pix (ou após validação do pedido), você recebe um e-mail automático com seu código de compra único e o link seguro para abrir a Área do Comprador, ler ou baixar o PDF e ouvir o áudio."
+      },
+      {
+        "id": "faq-2",
+        "question": "Quanto tempo leva para liberar o acesso via Pix?",
+        "answer": "Em pagamentos confirmados via integração automática (webhook), a liberação acontece em poucos segundos. Enquanto a compensação está em andamento, seu pedido exibe o status 'Aguardando pagamento'."
+      },
+      {
+        "id": "faq-3",
+        "question": "E se eu perder o link ou quiser acessar de outro aparelho?",
+        "answer": "Basta clicar em 'Acessar minha compra', informar o e-mail usado no pedido e o seu código de compra único — ou usar a opção de recuperação segura de acesso por e-mail."
+      },
+      {
+        "id": "faq-4",
+        "question": "O valor de R$ 15,00 é pagamento único?",
+        "answer": "Sim. Você paga apenas uma vez o valor único de R$ 15,00 (sem mensalidades) e recebe acesso ao e-book digital em PDF e à versão em áudio."
+      }
+    ],
+    "privacyPolicy": "POLÍTICA DE PRIVACIDADE E PROTEÇÃO DE DADOS (LGPD)\n\n1. Dados coletados\nColetamos exclusivamente os dados estritamente necessários para processar sua compra via Pix, emitir seu código de acesso único e entregar o e-book digital em PDF e áudio: nome completo, endereço de e-mail e, opcionalmente, número de WhatsApp para agilizar o envio de notificações de acesso.\n\n2. Finalidade e uso\nSeus dados são utilizados apenas para:\n- Identificar e confirmar seu pedido junto ao provedor de pagamento Pix;\n- Enviar o código de compra e links temporários protegidos de acesso ao conteúdo;\n- Permitir a recuperação de acesso em novos dispositivos;\n- Exibir avaliações publicadas mediante sua solicitação e aprovação editorial.\n\n3. Segurança e armazenamento\nOs arquivos do e-book ficam armazenados em diretório privado sem links públicos permanentes. Nenhum dado bancário ou chave de cartão é armazenado nesta plataforma.\n\n4. Direitos do titular\nVocê pode solicitar atualização ou exclusão de seus dados de contato ou comentários entrando em contato pelo canal de suporte informado no rodapé.",
+    "termsOfUse": "TERMOS DE USO — PRODUTO DIGITAL (E-BOOK PDF + ÁUDIO)\n\n1. Objeto e licença de uso\nAo adquirir este e-book digital pelo valor vigente exibido na página de vendas (valor inicial de R$ 15,00), o comprador recebe uma licença pessoal, intransferível e não exclusiva para leitura do arquivo PDF e audição da versão em áudio na Área do Comprador.\n\n2. Confirmação de pagamento via Pix\nA liberação do conteúdo ocorre exclusivamente após a confirmação real do pagamento pelo provedor via webhook ou validação administrativa no painel. O envio isolado de comprovante ou observação não libera o acesso automaticamente.\n\n3. Propriedade intelectual\nÉ proibida a redistribuição pública, revenda, compartilhamento de links privados ou reprodução comercial do material sem autorização expressa do autor/administrador.\n\n4. Suporte e atendimento\nEm caso de pagamento não identificado ou divergência no e-mail cadastrado, o comprador pode solicitar revisão manual informando o código de compra pelo suporte oficial.",
+    "pixKey": "",
+    "pixReceiverName": "EBOOK DIGITAL",
+    "pixReceiverCity": "SAO PAULO",
+    "supportWhatsapp": "",
+    "supportEmail": "",
+    "updatedAt": "2026-11-29T05:47:04.013Z"
+  },
+  "orders": [],
+  "comments": [],
+  "pushSubscriptions": [],
+  "buyerNotifications": []
+}

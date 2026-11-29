@@ -16,6 +16,9 @@ export interface RadioBannerConfig {
   updatedAt: string;
 }
 
+export const RADIO_BOAS_NOVAS_LOGO_URL =
+  '/assets/aistudio/IMG_20261123_155702_968f0214.jpg';
+
 const STORAGE_KEY = 'arsbp_radio_banner_v1';
 const RADIO_BANNER_UPDATED_EVENT = 'arsbp:radio-banner-updated';
 
@@ -29,9 +32,9 @@ export const DEFAULT_RADIO_BANNER_CONFIG: RadioBannerConfig = {
     'Ouça o programa Voz da Assembleia de Deus com a série Voz Missionária através deste APLICATIVO DA RÁDIO BOAS NOVAS FM 96.3.',
   listenUrl: 'https://voxhdstore.com.br/radioboasnovasfm963',
   ctaLabel: 'Ouvir no Aplicativo Rádio Boas Novas FM 96,3',
-  bannerImageUrl: OFFICIAL_ASSETS.leadershipInAction,
+  bannerImageUrl: RADIO_BOAS_NOVAS_LOGO_URL,
   bannerImageAlt:
-    'Missionário Teodoro — Programa Voz da Assembleia de Deus (Série Voz Missionária) na Rádio Boas Novas FM 96,3',
+    'Logo oficial Rádio Boas Novas 96,3 FM — Grupo Amazônia Rádio e Televisão (Missionário Teodoro · Série Voz Missionária)',
   scheduleNote: 'Transmissão Missionária · Rádio Boas Novas FM 96,3',
   updatedAt: '2026-11-23T00:00:00.000Z',
 };
@@ -81,6 +84,11 @@ export function loadRadioBannerConfig(): RadioBannerConfig {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) return DEFAULT_RADIO_BANNER_CONFIG;
     const parsed = JSON.parse(raw) as Partial<RadioBannerConfig>;
+    const rawImageUrl = parsed.bannerImageUrl?.trim();
+    const migratedImageUrl =
+      !rawImageUrl || rawImageUrl === OFFICIAL_ASSETS.leadershipInAction
+        ? RADIO_BOAS_NOVAS_LOGO_URL
+        : rawImageUrl;
     return {
       enabled: typeof parsed.enabled === 'boolean' ? parsed.enabled : true,
       stationName: parsed.stationName?.trim() || DEFAULT_RADIO_BANNER_CONFIG.stationName,
@@ -93,9 +101,7 @@ export function loadRadioBannerConfig(): RadioBannerConfig {
         parsed.listenUrl ?? DEFAULT_RADIO_BANNER_CONFIG.listenUrl
       ),
       ctaLabel: parsed.ctaLabel?.trim() || DEFAULT_RADIO_BANNER_CONFIG.ctaLabel,
-      bannerImageUrl: sanitizeBannerImageUrl(
-        parsed.bannerImageUrl ?? DEFAULT_RADIO_BANNER_CONFIG.bannerImageUrl
-      ),
+      bannerImageUrl: sanitizeBannerImageUrl(migratedImageUrl),
       bannerImageAlt: parsed.bannerImageAlt?.trim() || DEFAULT_RADIO_BANNER_CONFIG.bannerImageAlt,
       scheduleNote: parsed.scheduleNote?.trim() || DEFAULT_RADIO_BANNER_CONFIG.scheduleNote,
       updatedAt: parsed.updatedAt || new Date().toISOString(),

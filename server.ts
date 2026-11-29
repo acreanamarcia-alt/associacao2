@@ -3,9 +3,12 @@ import express from "express";
 import type { NextFunction, Request, Response } from "express";
 import crypto from "crypto";
 import fs from "fs";
+import http from "http";
 import path from "path";
 import { fileURLToPath } from "url";
 import { GoogleGenAI } from "@google/genai";
+import { createEbookRouter } from "./server/ebookRoutes.ts";
+import { readEbookDb } from "./server/ebookStore.ts";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -529,21 +532,41 @@ function extractTokenFromRequest(req: Request): string | undefined {
   return undefined;
 }
 
-// Middleware de proteção: valida JWT e verifica conta ativa
+function resolveOpenAdminAccount(db: StoredAuthDatabase): UserAccountRecord {
+  const existingAdmin =
+    db.users.find((u) => u.id === "usr-admin-root" && u.status === "ativo") ||
+    db.users.find((u) => u.role === "admin" && u.status === "ativo");
+  if (existingAdmin) {
+    return existingAdmin;
+  }
+
+  const now = new Date().toISOString();
+  const openAdmin: UserAccountRecord = {
+    id: "usr-admin-root",
+    nome: "Diretoria · Projeto Sopão",
+    email: DEFAULT_ADMIN_EMAIL,
+    role: "admin",
+    status: "ativo",
+    passwordHash: hashPassword(crypto.randomBytes(24).toString("hex")),
+    isDefaultPassword: false,
+    createdAt: now,
+    updatedAt: now,
+    lastLoginAt: now,
+  };
+  db.users = [openAdmin, ...db.users.filter((u) => u.id !== "usr-admin-root")];
+  writeAuthDb(db);
+  return openAdmin;
+}
+
+// Painel administrativo aberto (sem exigência de senha): usa sessão JWT se presente ou administrador padrão
 function requireAuth(
   req: AuthenticatedRequest,
-  res: Response,
+  _res: Response,
   next: NextFunction
 ): void {
   const db = readOrInitAuthDb();
   const token = extractTokenFromRequest(req);
-  const currentUser = verifyJwtUser(token, db);
-  if (!currentUser) {
-    res.status(401).json({
-      error: "Sessão ausente ou expirada. Faça login novamente.",
-    });
-    return;
-  }
+  const currentUser = verifyJwtUser(token, db) ?? resolveOpenAdminAccount(db);
   req.authUser = currentUser;
   req.authDb = db;
   next();
@@ -680,6 +703,10 @@ async function startServer() {
     next(err);
   });
 
+  // Inicializa banco e armazenamento privado da plataforma de vendas de E-book Digital
+  readEbookDb();
+  app.use(createEbookRouter());
+
   // Inicializa banco RBAC na primeira execução
   readOrInitAuthDb();
 
@@ -691,24 +718,15 @@ async function startServer() {
   const handleGetSession = (req: Request, res: Response) => {
     const db = readOrInitAuthDb();
     const token = extractTokenFromRequest(req);
-    const activeUser = verifyJwtUser(token, db);
-    const envAdminPass = getConfiguredEnvAdminPassword();
-    const needsAdminSetup = !envAdminPass && !hasClaimedAdminAccount(db);
-
-    if (!activeUser) {
-      res.json({
-        authenticated: false,
-        needsAdminSetup,
-        defaultLoginAvailable: false,
-        defaultEmailHint: DEFAULT_ADMIN_EMAIL,
-      });
-      return;
-    }
-
+    const activeUser = verifyJwtUser(token, db) ?? resolveOpenAdminAccount(db);
     const sanitized = sanitizePublicUser(activeUser);
+
     res.json({
       authenticated: true,
+      openAccess: true,
       needsAdminSetup: false,
+      defaultLoginAvailable: false,
+      defaultEmailHint: DEFAULT_ADMIN_EMAIL,
       user: sanitized,
       admin: sanitized,
     });
@@ -1114,7 +1132,7 @@ async function startServer() {
 
       const nome = (body?.nome ?? body?.name ?? "").trim();
       const email = body?.email?.trim().toLowerCase() ?? "";
-      const password = body?.password ?? "";
+      const rawPassword = body?.password?.trim() ?? "";
       const role: UserRole =
         body?.role && VALID_ROLES.has(body.role as UserRole)
           ? (body.role as UserRole)
@@ -1128,13 +1146,13 @@ async function startServer() {
         return;
       }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        res.status(400).json({ error: "Informe um e-mail válido para o login." });
+        res.status(400).json({ error: "Informe um e-mail válido." });
         return;
       }
-      if (password.length < 6) {
+      if (rawPassword && rawPassword.length < 6) {
         res
           .status(400)
-          .json({ error: "A senha inicial deve ter no mínimo 6 caracteres." });
+          .json({ error: "Se informada, a senha deve ter no mínimo 6 caracteres." });
         return;
       }
       if (db.users.some((u) => u.email.toLowerCase() === email)) {
@@ -1151,7 +1169,9 @@ async function startServer() {
         email,
         role,
         status,
-        passwordHash: hashPassword(password),
+        passwordHash: hashPassword(
+          rawPassword || crypto.randomBytes(24).toString("hex")
+        ),
         isDefaultPassword: false,
         createdAt: now,
         updatedAt: now,
@@ -1694,20 +1714,45 @@ Busque editais abertos, chamadas públicas governamentais (municipais, estaduais
   });
 
   const isProd = process.env.NODE_ENV === "production";
+  const httpServer = http.createServer(app);
 
   if (!isProd) {
     const { createServer: createViteServer } = await import("vite");
+    const disableHmr = process.env.DISABLE_HMR === "true";
     const vite = await createViteServer({
-      server: { middlewareMode: true },
+      server: {
+        middlewareMode: true,
+        hmr: disableHmr ? false : true,
+        ws: { server: httpServer },
+      },
       appType: "spa",
     });
     app.use(vite.middlewares);
   } else {
     const distDir = path.resolve(__dirname, "dist");
-    app.use(express.static(distDir));
-    app.get("/{*splat}", (_req: Request, res: Response) => {
+    app.use(
+      express.static(distDir, {
+        setHeaders(res, filePath) {
+          const base = path.basename(filePath);
+          if (base === "sw.js" || base === "manifest.webmanifest" || base === "index.html") {
+            res.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
+          } else if (filePath.includes(`${path.sep}assets${path.sep}`)) {
+            res.setHeader("Cache-Control", "public, max-age=31536000, immutable");
+          }
+        },
+      })
+    );
+    app.get("*", (req: Request, res: Response) => {
+      if (
+        req.path.startsWith("/assets/") ||
+        req.path.startsWith("/src/assets/")
+      ) {
+        res.status(404).send("Ativo estático não encontrado.");
+        return;
+      }
       const indexFile = path.join(distDir, "index.html");
       if (fs.existsSync(indexFile)) {
+        res.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
         res.sendFile(indexFile);
       } else {
         res.status(404).send("Build não encontrado. Execute npm run build.");
@@ -1715,7 +1760,7 @@ Busque editais abertos, chamadas públicas governamentais (municipais, estaduais
     });
   }
 
-  app.listen(PORT, HOST, () => {
+  httpServer.listen(PORT, HOST, () => {
     console.log(`Server listening on http://${HOST}:${PORT}`);
   });
 }

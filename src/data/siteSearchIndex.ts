@@ -9,12 +9,14 @@ import {
 export type SiteSearchCategory = 'event' | 'post';
 
 export type SiteSearchSectionId =
+  | 'inicio'
   | 'radio-boas-novas'
   | 'historia'
   | 'transparencia'
   | 'producao'
   | 'sacoloes'
-  | 'vagas';
+  | 'vagas'
+  | 'faq';
 
 export interface SiteSearchItem {
   id: string;
@@ -26,6 +28,7 @@ export interface SiteSearchItem {
   sectionId: SiteSearchSectionId;
   targetElementId?: string;
   chapterId?: string;
+  faqId?: string;
   keywords: string[];
 }
 
@@ -213,7 +216,78 @@ export function normalizeSearchText(value: string): string {
     .trim();
 }
 
+export function matchesKeywordTokens(fields: Array<string | undefined>, query: string): boolean {
+  const normalizedQuery = normalizeSearchText(query);
+  if (!normalizedQuery) return true;
+  const tokens = normalizedQuery.split(/\s+/).filter(Boolean);
+  if (tokens.length === 0) return true;
+  const blob = normalizeSearchText(fields.filter(Boolean).join(' '));
+  return tokens.every((token) => blob.includes(token));
+}
+
 export const SITE_SEARCH_ITEMS: SiteSearchItem[] = [
+  {
+    id: 'hero-missao-sopao',
+    category: 'post',
+    badge: 'Início · Apresentação',
+    dateOrPeriod: 'Plácido de Castro - AC',
+    title: 'Associação Recanto Social Bom Pastor — Projeto Sopão',
+    summary:
+      'Presidenta Antônia Missionária e vice-presidente Missionário Teodoro na cozinha comunitária preparando refeições, pães e bolos caseiros.',
+    sectionId: 'inicio',
+    targetElementId: 'inicio',
+    keywords: [
+      'inicio',
+      'antonia missionaria',
+      'missionario teodoro',
+      'sopao',
+      'pix',
+      'doacao',
+      'ebook',
+      'audio pdf',
+      'olaria',
+      'utilidade publica',
+    ],
+  },
+  {
+    id: 'faq-como-funciona',
+    category: 'post',
+    badge: 'FAQ · Funcionamento',
+    dateOrPeriod: 'Horários e Local',
+    title: 'Dias, horários e local do preparo e entregas do Projeto Sopão',
+    summary:
+      'Panificação segunda/quarta/sexta (06h30–10h30), sopão terça/quinta (14h–19h) e distribuição urbana/rural aos sábados (08h–12h).',
+    sectionId: 'faq',
+    targetElementId: 'faq',
+    faqId: 'faq-2',
+    keywords: ['faq', 'perguntas frequentes', 'horarios', 'dias', 'funcionamento', 'endereco', 'olaria'],
+  },
+  {
+    id: 'faq-doacoes-pix-coleta',
+    category: 'post',
+    badge: 'FAQ · Como Colaborar',
+    dateOrPeriod: 'PIX e Coleta',
+    title: 'Como doar via PIX, doação mensal ou agendar coleta de alimentos',
+    summary:
+      'Chaves PIX oficiais CNPJ 33.314.701/0001-54 e Telefone +55 68 9958-7200, ou retirada gratuita de alimentos com o veículo da associação.',
+    sectionId: 'faq',
+    targetElementId: 'faq',
+    faqId: 'faq-3',
+    keywords: ['faq', 'pix', 'doar', 'doacao', 'coleta', 'alimentos', 'arroz', 'feijao', 'mensal'],
+  },
+  {
+    id: 'faq-voluntariado-duvidas',
+    category: 'post',
+    badge: 'FAQ · Voluntariado',
+    dateOrPeriod: 'Inscrição Voluntária',
+    title: 'Como se inscrever como voluntário (sem remuneração)',
+    summary:
+      'Escolha uma frente em Cozinha & Panificação, Triagem & Kits, Logística ou Governança. Não exige experiência prévia.',
+    sectionId: 'faq',
+    targetElementId: 'faq',
+    faqId: 'faq-5',
+    keywords: ['faq', 'voluntario', 'voluntariado', 'vagas', 'inscricao', 'experiencia'],
+  },
   {
     id: 'radio-boas-novas-voz-missionaria',
     category: 'post',

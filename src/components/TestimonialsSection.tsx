@@ -86,18 +86,18 @@ export function TestimonialsSection() {
   };
 
   return (
-    <section id="depoimentos" className="border-b border-[#E2DDD3] bg-white">
+    <section id="depoimentos" className="border-b border-[#E2DDD3] bg-white dark:border-[#D4AF37]/20 dark:bg-[#0F1815]">
       <div className="mx-auto max-w-[1200px] px-6 py-16 lg:py-20">
         {/* Cabeçalho editorial da seção */}
-        <div className="flex flex-col justify-between gap-6 border-b border-[#E2DDD3] pb-8 lg:flex-row lg:items-end">
+        <div className="flex flex-col justify-between gap-6 border-b border-[#E2DDD3] pb-8 dark:border-[#D4AF37]/20 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
-            <p className="text-xs font-medium uppercase tracking-widest text-[#14532D]">
+            <p className="text-xs font-medium uppercase tracking-widest text-[#14532D] dark:text-[#E5C158]">
               {t.testimonials.kicker}
             </p>
-            <h2 className="mt-2 font-serif text-3xl font-semibold tracking-tight text-[#1C1917] sm:text-4xl [text-wrap:balance]">
+            <h2 className="mt-2 font-serif text-3xl font-semibold tracking-tight text-[#1C1917] dark:text-[#F3F4F6] sm:text-4xl [text-wrap:balance]">
               {t.testimonials.title}
             </h2>
-            <p className="mt-3 text-base leading-relaxed text-[#44403C]">
+            <p className="mt-3 text-base leading-relaxed text-[#44403C] dark:text-[#CBD5E1]">
               {t.testimonials.subtitle}
             </p>
           </div>
@@ -106,7 +106,7 @@ export function TestimonialsSection() {
             <div
               role="tablist"
               aria-label={t.testimonials.categoryLabel}
-              className="flex flex-wrap items-center gap-1 rounded-lg bg-[#F4F0E8] p-1"
+              className="flex flex-wrap items-center gap-1 rounded-lg bg-[#F4F0E8] p-1 dark:border dark:border-[#D4AF37]/20 dark:bg-[#0A100E]"
             >
               {CATEGORIES.map((cat) => {
                 const active = selectedCategory === cat;
@@ -119,8 +119,8 @@ export function TestimonialsSection() {
                     onClick={() => setSelectedCategory(cat)}
                     className={`cursor-pointer whitespace-nowrap rounded-md px-3 py-1.5 text-xs font-medium transition-colors duration-150 ${
                       active
-                        ? 'bg-white text-[#1C1917] shadow-xs'
-                        : 'text-[#57534E] hover:text-[#1C1917]'
+                        ? 'bg-white text-[#1C1917] shadow-xs dark:bg-[#1B4332] dark:text-[#F3F4F6]'
+                        : 'text-[#57534E] hover:text-[#1C1917] dark:text-[#94A3B8] dark:hover:text-[#F3F4F6]'
                     }`}
                   >
                     {cat === 'Todos' ? t.testimonials.allCategory : cat}
@@ -136,7 +136,7 @@ export function TestimonialsSection() {
                 setFormError('');
                 setSubmitNotice('');
               }}
-              className="inline-flex min-h-[38px] cursor-pointer items-center gap-2 rounded-md border border-[#14532D] bg-[#14532D] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#0F3F22] whitespace-nowrap shrink-0"
+              className="inline-flex min-h-[38px] cursor-pointer items-center gap-2 rounded-md border border-[#14532D] bg-[#14532D] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#0F3F22] dark:border-[#2D6A4F] dark:bg-[#1B4332] dark:hover:bg-[#2D6A4F] whitespace-nowrap shrink-0"
             >
               {formOpen ? (
                 <>
@@ -157,7 +157,7 @@ export function TestimonialsSection() {
         {submitNotice && (
           <div
             role="status"
-            className="mt-6 flex items-center gap-2.5 rounded-lg border border-[#14532D]/25 bg-[#F0FDF4] px-4 py-3 text-xs font-medium text-[#14532D]"
+            className="mt-6 flex items-center gap-2.5 rounded-lg border border-[#14532D]/25 bg-[#F0FDF4] px-4 py-3 text-xs font-medium text-[#14532D] dark:border-[#6EE7B7]/30 dark:bg-[#052E16]/70 dark:text-[#6EE7B7]"
           >
             <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span>{submitNotice}</span>
@@ -168,14 +168,14 @@ export function TestimonialsSection() {
         {formOpen && (
           <form
             onSubmit={handleSubmit}
-            className="mt-8 rounded-xl border border-[#D6CEBE] bg-[#FBF9F5] p-6 sm:p-7"
+            className="mt-8 rounded-xl border border-[#D6CEBE] bg-[#FBF9F5] p-6 dark:border-[#D4AF37]/25 dark:bg-[#131F1B] sm:p-7"
           >
-            <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#E2DDD3] pb-4">
+            <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#E2DDD3] pb-4 dark:border-[#D4AF37]/20">
               <div>
-                <h3 className="font-serif text-xl font-semibold text-[#1C1917]">
+                <h3 className="font-serif text-xl font-semibold text-[#1C1917] dark:text-[#F3F4F6]">
                   {t.testimonials.formTitle}
                 </h3>
-                <p className="mt-1 text-xs text-[#57534E]">
+                <p className="mt-1 text-xs text-[#57534E] dark:text-[#94A3B8]">
                   {t.testimonials.formSubtitle}
                 </p>
               </div>
@@ -184,7 +184,7 @@ export function TestimonialsSection() {
             {formError && (
               <p
                 role="alert"
-                className="mt-4 rounded-md border border-[#DC2626]/30 bg-[#FEF2F2] px-3.5 py-2.5 text-xs font-medium text-[#991B1B]"
+                className="mt-4 rounded-md border border-[#DC2626]/30 bg-[#FEF2F2] px-3.5 py-2.5 text-xs font-medium text-[#991B1B] dark:border-[#FCA5A5]/30 dark:bg-[#450A0A]/60 dark:text-[#FCA5A5]"
               >
                 {formError}
               </p>
@@ -194,7 +194,7 @@ export function TestimonialsSection() {
               <div>
                 <label
                   htmlFor="dep-name"
-                  className="block text-xs font-semibold text-[#1C1917]"
+                  className="block text-xs font-semibold text-[#1C1917] dark:text-[#E2E8F0]"
                 >
                   {t.testimonials.nameLabel}
                 </label>
@@ -205,14 +205,14 @@ export function TestimonialsSection() {
                   value={personName}
                   onChange={(e) => setPersonName(e.target.value)}
                   placeholder="Ex.: Dona Raimunda Lima"
-                  className="mt-1.5 min-h-[40px] w-full rounded-md border border-[#D6CEBE] bg-white px-3 text-sm text-[#1C1917] focus:border-[#14532D] focus:outline-none"
+                  className="mt-1.5 min-h-[40px] w-full rounded-md border border-[#D6CEBE] bg-white px-3 text-sm text-[#1C1917] focus:border-[#14532D] focus:outline-none dark:border-[#D4AF37]/30 dark:bg-[#0A100E] dark:text-[#F3F4F6] dark:placeholder:text-[#94A3B8] dark:focus:border-[#E5C158]"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="dep-role"
-                  className="block text-xs font-semibold text-[#1C1917]"
+                  className="block text-xs font-semibold text-[#1C1917] dark:text-[#E2E8F0]"
                 >
                   {t.testimonials.roleLabel}
                 </label>
@@ -222,14 +222,14 @@ export function TestimonialsSection() {
                   value={roleOrContext}
                   onChange={(e) => setRoleOrContext(e.target.value)}
                   placeholder="Ex.: Mãe de 2 filhos · Autônoma"
-                  className="mt-1.5 min-h-[40px] w-full rounded-md border border-[#D6CEBE] bg-white px-3 text-sm text-[#1C1917] focus:border-[#14532D] focus:outline-none"
+                  className="mt-1.5 min-h-[40px] w-full rounded-md border border-[#D6CEBE] bg-white px-3 text-sm text-[#1C1917] focus:border-[#14532D] focus:outline-none dark:border-[#D4AF37]/30 dark:bg-[#0A100E] dark:text-[#F3F4F6] dark:placeholder:text-[#94A3B8] dark:focus:border-[#E5C158]"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="dep-neighborhood"
-                  className="block text-xs font-semibold text-[#1C1917]"
+                  className="block text-xs font-semibold text-[#1C1917] dark:text-[#E2E8F0]"
                 >
                   {t.testimonials.neighborhoodLabel}
                 </label>
@@ -239,14 +239,14 @@ export function TestimonialsSection() {
                   value={neighborhood}
                   onChange={(e) => setNeighborhood(e.target.value)}
                   placeholder="Ex.: Bairro Olaria · Plácido de Castro"
-                  className="mt-1.5 min-h-[40px] w-full rounded-md border border-[#D6CEBE] bg-white px-3 text-sm text-[#1C1917] focus:border-[#14532D] focus:outline-none"
+                  className="mt-1.5 min-h-[40px] w-full rounded-md border border-[#D6CEBE] bg-white px-3 text-sm text-[#1C1917] focus:border-[#14532D] focus:outline-none dark:border-[#D4AF37]/30 dark:bg-[#0A100E] dark:text-[#F3F4F6] dark:placeholder:text-[#94A3B8] dark:focus:border-[#E5C158]"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="dep-category"
-                  className="block text-xs font-semibold text-[#1C1917]"
+                  className="block text-xs font-semibold text-[#1C1917] dark:text-[#E2E8F0]"
                 >
                   {t.testimonials.categoryLabel}
                 </label>
@@ -254,7 +254,7 @@ export function TestimonialsSection() {
                   id="dep-category"
                   value={category}
                   onChange={(e) => setCategory(e.target.value as TestimonialCategory)}
-                  className="mt-1.5 min-h-[40px] w-full rounded-md border border-[#D6CEBE] bg-white px-3 text-sm text-[#1C1917] focus:border-[#14532D] focus:outline-none"
+                  className="mt-1.5 min-h-[40px] w-full rounded-md border border-[#D6CEBE] bg-white px-3 text-sm text-[#1C1917] focus:border-[#14532D] focus:outline-none dark:border-[#D4AF37]/30 dark:bg-[#0A100E] dark:text-[#F3F4F6] dark:focus:border-[#E5C158]"
                 >
                   <option value="Sopão Comunitário">Sopão Comunitário</option>
                   <option value="Pães & Bolos">Pães &amp; Bolos</option>
@@ -267,7 +267,7 @@ export function TestimonialsSection() {
               <div className="lg:col-span-2">
                 <label
                   htmlFor="dep-quote"
-                  className="block text-xs font-semibold text-[#1C1917]"
+                  className="block text-xs font-semibold text-[#1C1917] dark:text-[#E2E8F0]"
                 >
                   {t.testimonials.quoteLabel}
                 </label>
@@ -278,14 +278,14 @@ export function TestimonialsSection() {
                   value={quote}
                   onChange={(e) => setQuote(e.target.value)}
                   placeholder="..."
-                  className="mt-1.5 w-full rounded-md border border-[#D6CEBE] bg-white p-3 text-sm text-[#1C1917] focus:border-[#14532D] focus:outline-none"
+                  className="mt-1.5 w-full rounded-md border border-[#D6CEBE] bg-white p-3 text-sm text-[#1C1917] focus:border-[#14532D] focus:outline-none dark:border-[#D4AF37]/30 dark:bg-[#0A100E] dark:text-[#F3F4F6] dark:placeholder:text-[#94A3B8] dark:focus:border-[#E5C158]"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="dep-impact"
-                  className="block text-xs font-semibold text-[#1C1917]"
+                  className="block text-xs font-semibold text-[#1C1917] dark:text-[#E2E8F0]"
                 >
                   {t.testimonials.impactLabel}
                 </label>
@@ -295,11 +295,11 @@ export function TestimonialsSection() {
                   value={impactSummary}
                   onChange={(e) => setImpactSummary(e.target.value)}
                   placeholder="..."
-                  className="mt-1.5 min-h-[40px] w-full rounded-md border border-[#D6CEBE] bg-white px-3 text-sm text-[#1C1917] focus:border-[#14532D] focus:outline-none"
+                  className="mt-1.5 min-h-[40px] w-full rounded-md border border-[#D6CEBE] bg-white px-3 text-sm text-[#1C1917] focus:border-[#14532D] focus:outline-none dark:border-[#D4AF37]/30 dark:bg-[#0A100E] dark:text-[#F3F4F6] dark:placeholder:text-[#94A3B8] dark:focus:border-[#E5C158]"
                 />
                 <button
                   type="submit"
-                  className="mt-4 inline-flex min-h-[42px] w-full cursor-pointer items-center justify-center rounded-md bg-[#14532D] px-4 py-2 text-xs font-semibold text-white hover:bg-[#0F3F22]"
+                  className="mt-4 inline-flex min-h-[42px] w-full cursor-pointer items-center justify-center rounded-md bg-[#14532D] px-4 py-2 text-xs font-semibold text-white hover:bg-[#0F3F22] dark:bg-[#1B4332] dark:hover:bg-[#2D6A4F]"
                 >
                   {t.testimonials.submitBtn}
                 </button>
@@ -310,21 +310,21 @@ export function TestimonialsSection() {
 
         {/* Estado vazio caso filtro não tenha registros */}
         {!featuredTestimonial ? (
-          <div className="mt-10 rounded-xl border border-[#E2DDD3] bg-[#FBF9F5] p-10 text-center">
-            <p className="font-serif text-lg font-medium text-[#1C1917]">
+          <div className="mt-10 rounded-xl border border-[#E2DDD3] bg-[#FBF9F5] p-10 text-center dark:border-[#D4AF37]/25 dark:bg-[#131F1B]">
+            <p className="font-serif text-lg font-medium text-[#1C1917] dark:text-[#F3F4F6]">
               {t.testimonials.emptyTitle}
             </p>
-            <p className="mt-1 text-sm text-[#57534E]">
+            <p className="mt-1 text-sm text-[#57534E] dark:text-[#94A3B8]">
               {t.testimonials.emptySubtitle}
             </p>
           </div>
         ) : (
           <div className="mt-10 space-y-8">
             {/* Depoimento em destaque editorial */}
-            <article className="rounded-xl border border-[#D6CEBE] bg-[#FBF9F5] p-7 sm:p-10">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E2DDD3] pb-4 text-xs text-[#57534E]">
+            <article className="rounded-xl border border-[#D6CEBE] bg-[#FBF9F5] p-7 dark:border-[#D4AF37]/30 dark:bg-[#131F1B] sm:p-10">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E2DDD3] pb-4 text-xs text-[#57534E] dark:border-[#D4AF37]/15 dark:text-[#94A3B8]">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="font-semibold text-[#14532D]">
+                  <span className="font-semibold text-[#14532D] dark:text-[#6EE7B7]">
                     {featuredTestimonial.category}
                   </span>
                   <span aria-hidden="true">·</span>
@@ -337,7 +337,7 @@ export function TestimonialsSection() {
                   <button
                     type="button"
                     onClick={() => removeTestimonial(featuredTestimonial.id)}
-                    className="inline-flex cursor-pointer items-center gap-1 text-xs font-medium text-[#9A3412] hover:underline"
+                    className="inline-flex cursor-pointer items-center gap-1 text-xs font-medium text-[#9A3412] hover:underline dark:text-[#FCA5A5]"
                   >
                     <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>{t.testimonials.removeLabel}</span>
@@ -348,33 +348,33 @@ export function TestimonialsSection() {
               <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-center">
                 <div className="lg:col-span-9">
                   <Quote
-                    className="h-7 w-7 text-[#9A3412]/70"
+                    className="h-7 w-7 text-[#9A3412]/70 dark:text-[#E5C158]/75"
                     aria-hidden="true"
                   />
-                  <blockquote className="mt-3 font-serif text-xl leading-relaxed italic text-[#1C1917] sm:text-2xl">
+                  <blockquote className="mt-3 font-serif text-xl leading-relaxed italic text-[#1C1917] dark:text-[#F3F4F6] sm:text-2xl">
                     “{featuredTestimonial.quote}”
                   </blockquote>
                 </div>
 
-                <div className="border-t border-[#E2DDD3] pt-5 lg:col-span-3 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-6">
+                <div className="border-t border-[#E2DDD3] pt-5 dark:border-[#D4AF37]/20 lg:col-span-3 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-6">
                   <div className="flex items-center gap-3">
                     <div
                       aria-hidden="true"
-                      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#14532D]/25 bg-[#14532D]/10 font-serif text-sm font-bold text-[#14532D]"
+                      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#14532D]/25 bg-[#14532D]/10 font-serif text-sm font-bold text-[#14532D] dark:border-[#E5C158]/35 dark:bg-[#1B4332]/60 dark:text-[#E5C158]"
                     >
                       {getInitials(featuredTestimonial.personName)}
                     </div>
                     <div className="min-w-0">
-                      <p className="font-serif text-base font-semibold text-[#1C1917]">
+                      <p className="font-serif text-base font-semibold text-[#1C1917] dark:text-[#F3F4F6]">
                         {featuredTestimonial.personName}
                       </p>
-                      <p className="text-xs text-[#57534E]">
+                      <p className="text-xs text-[#57534E] dark:text-[#94A3B8]">
                         {featuredTestimonial.roleOrContext}
                       </p>
                     </div>
                   </div>
-                  <p className="mt-4 text-xs leading-relaxed text-[#44403C]">
-                    <span className="font-semibold text-[#1C1917]">{t.testimonials.directImpactPrefix} </span>
+                  <p className="mt-4 text-xs leading-relaxed text-[#44403C] dark:text-[#CBD5E1]">
+                    <span className="font-semibold text-[#1C1917] dark:text-[#F3F4F6]">{t.testimonials.directImpactPrefix} </span>
                     {featuredTestimonial.impactSummary}
                   </p>
                 </div>
@@ -387,12 +387,12 @@ export function TestimonialsSection() {
                 {secondaryTestimonials.map((item) => (
                   <article
                     key={item.id}
-                    className="flex flex-col justify-between rounded-xl border border-[#E2DDD3] bg-[#FBF9F5] p-6"
+                    className="flex flex-col justify-between rounded-xl border border-[#E2DDD3] bg-[#FBF9F5] p-6 dark:border-[#D4AF37]/25 dark:bg-[#131F1B]"
                   >
                     <div>
-                      <div className="flex items-center justify-between gap-2 text-xs text-[#57534E]">
+                      <div className="flex items-center justify-between gap-2 text-xs text-[#57534E] dark:text-[#94A3B8]">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="font-semibold text-[#14532D]">
+                          <span className="font-semibold text-[#14532D] dark:text-[#6EE7B7]">
                             {item.category}
                           </span>
                           <span aria-hidden="true">·</span>
@@ -404,43 +404,43 @@ export function TestimonialsSection() {
                             type="button"
                             onClick={() => removeTestimonial(item.id)}
                             aria-label={`Remover depoimento de ${item.personName}`}
-                            className="cursor-pointer text-[#9A3412] hover:underline"
+                            className="cursor-pointer text-[#9A3412] hover:underline dark:text-[#FCA5A5]"
                           >
                             <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                           </button>
                         )}
                       </div>
 
-                      <blockquote className="mt-4 font-serif text-base leading-relaxed text-[#1C1917]">
+                      <blockquote className="mt-4 font-serif text-base leading-relaxed text-[#1C1917] dark:text-[#E2E8F0]">
                         “{item.quote}”
                       </blockquote>
                     </div>
 
-                    <div className="mt-6 border-t border-[#E2DDD3] pt-4">
+                    <div className="mt-6 border-t border-[#E2DDD3] pt-4 dark:border-[#D4AF37]/15">
                       <div className="flex items-center justify-between gap-3">
                         <div className="flex min-w-0 items-center gap-3">
                           <div
                             aria-hidden="true"
-                            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#D6CEBE] bg-white font-serif text-xs font-bold text-[#14532D]"
+                            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#D6CEBE] bg-white font-serif text-xs font-bold text-[#14532D] dark:border-[#D4AF37]/30 dark:bg-[#0A100E] dark:text-[#E5C158]"
                           >
                             {getInitials(item.personName)}
                           </div>
                           <div className="min-w-0">
-                            <p className="truncate font-serif text-sm font-semibold text-[#1C1917]">
+                            <p className="truncate font-serif text-sm font-semibold text-[#1C1917] dark:text-[#F3F4F6]">
                               {item.personName}
                             </p>
-                            <p className="truncate text-xs text-[#57534E]">
+                            <p className="truncate text-xs text-[#57534E] dark:text-[#94A3B8]">
                               {item.roleOrContext}
                             </p>
                           </div>
                         </div>
-                        <span className="shrink-0 text-[11px] text-[#78716C] tabular-nums">
+                        <span className="shrink-0 text-[11px] text-[#78716C] tabular-nums dark:text-[#94A3B8]">
                           {item.assistedSince}
                         </span>
                       </div>
 
-                      <p className="mt-3 text-xs text-[#44403C]">
-                        <span className="font-medium text-[#1C1917]">{t.testimonials.supportPrefix} </span>
+                      <p className="mt-3 text-xs text-[#44403C] dark:text-[#CBD5E1]">
+                        <span className="font-medium text-[#1C1917] dark:text-[#F3F4F6]">{t.testimonials.supportPrefix} </span>
                         {item.impactSummary}
                       </p>
                     </div>

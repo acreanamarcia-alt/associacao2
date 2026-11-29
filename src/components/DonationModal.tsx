@@ -59,7 +59,7 @@ function PixQrMatrix() {
   return (
     <svg
       viewBox={`0 0 ${size} ${size}`}
-      className="h-36 w-36 rounded border border-[#E2DDD3] bg-white p-2"
+      className="h-36 w-36 rounded border border-[#E2DDD3] bg-white p-2 dark:border-[#D4AF37]/40"
       role="img"
       aria-label="QR Code PIX da Associação Recanto Social Bom Pastor"
     >
@@ -275,23 +275,23 @@ export function DonationModal({
       role="dialog"
       aria-modal="true"
       aria-labelledby="donation-modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 p-4 sm:p-6"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 p-4 sm:p-6 dark:bg-black/80"
       onClick={onClose}
     >
       <div
-        className="flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-lg border border-[#D6CEBE] bg-[#FBF9F5] shadow-2xl"
+        className="flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-lg border border-[#D6CEBE] bg-[#FBF9F5] shadow-2xl dark:border-[#D4AF37]/30 dark:bg-[#0F1815]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E2DDD3] bg-white px-6 py-4">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E2DDD3] bg-white px-6 py-4 dark:border-[#D4AF37]/20 dark:bg-[#131F1B]">
           <div>
-            <p className="flex items-center gap-1.5 text-xs font-medium uppercase tracking-widest text-[#14532D]">
+            <p className="flex items-center gap-1.5 text-xs font-medium uppercase tracking-widest text-[#14532D] dark:text-[#E5C158]">
               <Lock className="h-3.5 w-3.5" aria-hidden="true" />
               <span>
                 PIX CNPJ {PIX_INFO.pixKey} · PIX Telefone {PIX_INFO.pixPhoneDisplay}
               </span>
             </p>
-            <h2 id="donation-modal-title" className="mt-1 font-serif text-xl font-semibold text-[#1C1917]">
+            <h2 id="donation-modal-title" className="mt-1 font-serif text-xl font-semibold text-[#1C1917] dark:text-[#F3F4F6]">
               Apoiar a {PIX_INFO.beneficiary}
             </h2>
           </div>
@@ -300,15 +300,15 @@ export function DonationModal({
             type="button"
             onClick={onClose}
             aria-label="Fechar janela de doação"
-            className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-md border border-[#E2DDD3] text-[#1C1917] hover:bg-[#EFEBE3]"
+            className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-md border border-[#E2DDD3] text-[#1C1917] hover:bg-[#EFEBE3] dark:border-[#D4AF37]/25 dark:bg-[#0A100E] dark:text-[#F3F4F6] dark:hover:bg-[#1B2C26]"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
 
         {/* Mode Tabs */}
-        <div className="border-b border-[#E2DDD3] bg-[#F4F0E8] px-6 py-3">
-          <div role="tablist" className="inline-flex flex-wrap gap-1 rounded-lg bg-[#E8E2D5] p-1">
+        <div className="border-b border-[#E2DDD3] bg-[#F4F0E8] px-6 py-3 dark:border-[#D4AF37]/20 dark:bg-[#0A100E]">
+          <div role="tablist" className="inline-flex flex-wrap gap-1 rounded-lg bg-[#E8E2D5] p-1 dark:bg-[#131F1B]">
             <button
               type="button"
               role="tab"
@@ -316,8 +316,8 @@ export function DonationModal({
               onClick={() => setTab('pix')}
               className={`inline-flex cursor-pointer items-center gap-2 rounded-md px-4 py-2 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
                 tab === 'pix'
-                  ? 'bg-white text-[#1C1917] shadow-sm'
-                  : 'text-[#57534E] hover:text-[#1C1917]'
+                  ? 'bg-white text-[#1C1917] shadow-sm dark:bg-[#1B4332] dark:text-white'
+                  : 'text-[#57534E] hover:text-[#1C1917] dark:text-[#94A3B8] dark:hover:text-[#F3F4F6]'
               }`}
             >
               <QrCode className="h-3.5 w-3.5" aria-hidden="true" />
@@ -330,8 +330,8 @@ export function DonationModal({
               onClick={() => setTab('monthly')}
               className={`inline-flex cursor-pointer items-center gap-2 rounded-md px-4 py-2 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
                 tab === 'monthly'
-                  ? 'bg-white text-[#1C1917] shadow-sm'
-                  : 'text-[#57534E] hover:text-[#1C1917]'
+                  ? 'bg-white text-[#1C1917] shadow-sm dark:bg-[#1B4332] dark:text-white'
+                  : 'text-[#57534E] hover:text-[#1C1917] dark:text-[#94A3B8] dark:hover:text-[#F3F4F6]'
               }`}
             >
               <CalendarClock className="h-3.5 w-3.5" aria-hidden="true" />
@@ -344,8 +344,8 @@ export function DonationModal({
               onClick={() => setTab('pickup')}
               className={`inline-flex cursor-pointer items-center gap-2 rounded-md px-4 py-2 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
                 tab === 'pickup'
-                  ? 'bg-white text-[#1C1917] shadow-sm'
-                  : 'text-[#57534E] hover:text-[#1C1917]'
+                  ? 'bg-white text-[#1C1917] shadow-sm dark:bg-[#1B4332] dark:text-white'
+                  : 'text-[#57534E] hover:text-[#1C1917] dark:text-[#94A3B8] dark:hover:text-[#F3F4F6]'
               }`}
             >
               <Truck className="h-3.5 w-3.5" aria-hidden="true" />
@@ -360,7 +360,7 @@ export function DonationModal({
             <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
               <div className="space-y-5 lg:col-span-6">
                 <div>
-                  <p className="text-xs font-medium uppercase tracking-widest text-[#78716C]">
+                  <p className="text-xs font-medium uppercase tracking-widest text-[#78716C] dark:text-[#E5C158]">
                     1. Valor e Chave PIX Oficial
                   </p>
                   <div className="mt-3 grid grid-cols-4 gap-2">
@@ -376,8 +376,8 @@ export function DonationModal({
                           }}
                           className={`min-h-[42px] cursor-pointer rounded-md border font-mono text-xs font-medium tabular-nums transition-colors ${
                             active
-                              ? 'border-[#14532D] bg-[#14532D] text-white'
-                              : 'border-[#D6CEBE] bg-white text-[#1C1917] hover:bg-[#F4F0E8]'
+                              ? 'border-[#14532D] bg-[#14532D] text-white dark:border-[#E5C158]/60 dark:bg-[#1B4332]'
+                              : 'border-[#D6CEBE] bg-white text-[#1C1917] hover:bg-[#F4F0E8] dark:border-[#D4AF37]/25 dark:bg-[#131F1B] dark:text-[#F3F4F6] dark:hover:bg-[#1B2C26]'
                           }`}
                         >
                           R$ {val}
@@ -387,7 +387,7 @@ export function DonationModal({
                   </div>
 
                   <div className="mt-3">
-                    <label htmlFor="custom-donation-amount" className="block text-xs text-[#57534E]">
+                    <label htmlFor="custom-donation-amount" className="block text-xs text-[#57534E] dark:text-[#CBD5E1]">
                       Ou informe outro valor (R$)
                     </label>
                     <input
@@ -398,7 +398,7 @@ export function DonationModal({
                       value={customAmount}
                       onChange={(e) => setCustomAmount(e.target.value)}
                       placeholder="Ex.: 150"
-                      className="mt-1 min-h-[42px] w-full rounded-md border border-[#D6CEBE] bg-white px-3 py-2 font-mono text-sm tabular-nums text-[#1C1917]"
+                      className="mt-1 min-h-[42px] w-full rounded-md border border-[#D6CEBE] bg-white px-3 py-2 font-mono text-sm tabular-nums text-[#1C1917] dark:border-[#D4AF37]/30 dark:bg-[#0A100E] dark:text-[#F3F4F6] dark:placeholder:text-[#94A3B8]"
                     />
                   </div>
                 </div>
@@ -409,8 +409,8 @@ export function DonationModal({
                     onClick={() => setPaymentMethod('PIX')}
                     className={`flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-md border px-3 py-2 text-xs font-semibold transition-colors ${
                       paymentMethod === 'PIX'
-                        ? 'border-[#14532D] bg-[#14532D]/10 text-[#14532D]'
-                        : 'border-[#D6CEBE] bg-white text-[#57534E]'
+                        ? 'border-[#14532D] bg-[#14532D]/10 text-[#14532D] dark:border-[#6EE7B7]/50 dark:bg-[#1B4332] dark:text-white'
+                        : 'border-[#D6CEBE] bg-white text-[#57534E] dark:border-[#D4AF37]/25 dark:bg-[#131F1B] dark:text-[#CBD5E1]'
                     }`}
                   >
                     <QrCode className="h-4 w-4" aria-hidden="true" />
@@ -421,8 +421,8 @@ export function DonationModal({
                     onClick={() => setPaymentMethod('Gateway Cartão/Boleto')}
                     className={`flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-md border px-3 py-2 text-xs font-semibold transition-colors ${
                       paymentMethod === 'Gateway Cartão/Boleto'
-                        ? 'border-[#14532D] bg-[#14532D]/10 text-[#14532D]'
-                        : 'border-[#D6CEBE] bg-white text-[#57534E]'
+                        ? 'border-[#14532D] bg-[#14532D]/10 text-[#14532D] dark:border-[#6EE7B7]/50 dark:bg-[#1B4332] dark:text-white'
+                        : 'border-[#D6CEBE] bg-white text-[#57534E] dark:border-[#D4AF37]/25 dark:bg-[#131F1B] dark:text-[#CBD5E1]'
                     }`}
                   >
                     <CreditCard className="h-4 w-4" aria-hidden="true" />
@@ -431,15 +431,15 @@ export function DonationModal({
                 </div>
 
                 {/* Dual PIX Key Card */}
-                <div className="rounded-lg border border-[#E2DDD3] bg-white p-5 space-y-4">
+                <div className="space-y-4 rounded-lg border border-[#E2DDD3] bg-white p-5 dark:border-[#D4AF37]/25 dark:bg-[#131F1B]">
                   <div className="flex flex-wrap gap-2">
                     <button
                       type="button"
                       onClick={() => setPixKeyOption('cnpj')}
                       className={`cursor-pointer rounded px-3 py-1.5 text-xs font-semibold ${
                         pixKeyOption === 'cnpj'
-                          ? 'bg-[#14532D] text-white'
-                          : 'bg-[#F4F0E8] text-[#57534E]'
+                          ? 'bg-[#14532D] text-white dark:bg-[#1B4332]'
+                          : 'bg-[#F4F0E8] text-[#57534E] dark:bg-[#0A100E] dark:text-[#CBD5E1]'
                       }`}
                     >
                       Chave CNPJ: {PIX_INFO.pixKey}
@@ -449,8 +449,8 @@ export function DonationModal({
                       onClick={() => setPixKeyOption('phone')}
                       className={`cursor-pointer rounded px-3 py-1.5 text-xs font-semibold ${
                         pixKeyOption === 'phone'
-                          ? 'bg-[#14532D] text-white'
-                          : 'bg-[#F4F0E8] text-[#57534E]'
+                          ? 'bg-[#14532D] text-white dark:bg-[#1B4332]'
+                          : 'bg-[#F4F0E8] text-[#57534E] dark:bg-[#0A100E] dark:text-[#CBD5E1]'
                       }`}
                     >
                       Chave Telefone: {PIX_INFO.pixPhoneDisplay}
@@ -460,16 +460,16 @@ export function DonationModal({
                   <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-center">
                     <PixQrMatrix />
                     <div className="min-w-0 flex-1 space-y-2">
-                      <p className="text-xs text-[#57534E]">
-                        Favorecido: <strong className="text-[#1C1917]">{PIX_INFO.beneficiary}</strong>
+                      <p className="text-xs text-[#57534E] dark:text-[#CBD5E1]">
+                        Favorecido: <strong className="text-[#1C1917] dark:text-[#F3F4F6]">{PIX_INFO.beneficiary}</strong>
                       </p>
-                      <p className="text-xs text-[#57534E]">
+                      <p className="text-xs text-[#57534E] dark:text-[#CBD5E1]">
                         Chave selecionada:{' '}
-                        <span className="font-mono font-semibold tabular-nums text-[#1C1917]">
+                        <span className="font-mono font-semibold tabular-nums text-[#1C1917] dark:text-[#F3F4F6]">
                           {pixKeyOption === 'phone' ? PIX_INFO.pixPhoneDisplay : PIX_INFO.pixKey}
                         </span>
                       </p>
-                      <p className="font-mono text-sm font-semibold tabular-nums text-[#14532D]">
+                      <p className="font-mono text-sm font-semibold tabular-nums text-[#14532D] dark:text-[#6EE7B7]">
                         Valor: R$ {effectiveAmount.toFixed(2).replace('.', ',')}
                       </p>
 
@@ -482,10 +482,10 @@ export function DonationModal({
                               pixKeyOption
                             )
                           }
-                          className="inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded border border-[#D6CEBE] bg-[#FBF9F5] px-3 py-1.5 text-xs font-medium text-[#1C1917] hover:bg-[#EFEBE3]"
+                          className="inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded border border-[#D6CEBE] bg-[#FBF9F5] px-3 py-1.5 text-xs font-medium text-[#1C1917] hover:bg-[#EFEBE3] dark:border-[#D4AF37]/25 dark:bg-[#0A100E] dark:text-[#F3F4F6] dark:hover:bg-[#1B2C26]"
                         >
                           {copiedField === pixKeyOption ? (
-                            <Check className="h-3.5 w-3.5 text-[#14532D]" />
+                            <Check className="h-3.5 w-3.5 text-[#14532D] dark:text-[#6EE7B7]" />
                           ) : (
                             <Copy className="h-3.5 w-3.5" />
                           )}
@@ -497,7 +497,7 @@ export function DonationModal({
                         <button
                           type="button"
                           onClick={() => handleCopy(pixPayload, 'payload')}
-                          className="inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded border border-[#14532D] bg-[#14532D] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#0F3F22]"
+                          className="inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded border border-[#14532D] bg-[#14532D] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#0F3F22] dark:border-[#E5C158]/40 dark:bg-[#1B4332] dark:hover:bg-[#2D6A4F]"
                         >
                           {copiedField === 'payload' ? (
                             <Check className="h-3.5 w-3.5" />
@@ -515,28 +515,28 @@ export function DonationModal({
               </div>
 
               <div className="lg:col-span-6">
-                <div className="rounded-lg border border-[#E2DDD3] bg-white p-5">
-                  <p className="text-xs font-medium uppercase tracking-widest text-[#78716C]">
+                <div className="rounded-lg border border-[#E2DDD3] bg-white p-5 dark:border-[#D4AF37]/25 dark:bg-[#131F1B]">
+                  <p className="text-xs font-medium uppercase tracking-widest text-[#78716C] dark:text-[#E5C158]">
                     2. Registrar no controle contábil da associação
                   </p>
-                  <h3 className="mt-1 font-serif text-lg font-semibold text-[#1C1917]">
+                  <h3 className="mt-1 font-serif text-lg font-semibold text-[#1C1917] dark:text-[#F3F4F6]">
                     {paymentMethod === 'PIX'
                       ? 'Confirmar transferência ou intenção PIX'
                       : 'Checkout Seguro · Cartão ou Boleto'}
                   </h3>
 
                   {donationSuccessRecord ? (
-                    <div className="mt-5 space-y-4 rounded-lg border border-[#14532D]/30 bg-[#FBF9F5] p-5">
+                    <div className="mt-5 space-y-4 rounded-lg border border-[#14532D]/30 bg-[#FBF9F5] p-5 dark:border-[#6EE7B7]/30 dark:bg-[#0A100E]">
                       <div className="flex items-start gap-3">
-                        <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#14532D]" />
+                        <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#14532D] dark:text-[#6EE7B7]" />
                         <div>
-                          <p className="font-serif text-lg font-semibold text-[#1C1917]">
+                          <p className="font-serif text-lg font-semibold text-[#1C1917] dark:text-[#F3F4F6]">
                             Doação registrada no painel administrativo
                           </p>
-                          <p className="mt-1 font-mono text-xs text-[#14532D]">
+                          <p className="mt-1 font-mono text-xs text-[#14532D] dark:text-[#6EE7B7]">
                             Protocolo: {donationSuccessRecord.referenceCode}
                           </p>
-                          <p className="mt-2 text-xs leading-relaxed text-[#44403C]">
+                          <p className="mt-2 text-xs leading-relaxed text-[#44403C] dark:text-[#CBD5E1]">
                             O lançamento já aparece no controle de recebimentos e na contabilidade
                             do painel administrativo. Envie o recibo oficial para o WhatsApp da
                             associação para confirmação imediata.
@@ -551,14 +551,14 @@ export function DonationModal({
                       >
                         <MessageCircle className="h-4 w-4" aria-hidden="true" />
                         <span>
-                          Enviar Recibo pelo WhatsApp ({PIX_INFO.pixPhoneDisplay})
+                          Enviar Recibo pelo WhatsApp ({PIX_INFO.pickupWhatsappDisplay})
                         </span>
                         <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                       </a>
                       <button
                         type="button"
                         onClick={() => setDonationSuccessRecord(null)}
-                        className="inline-flex min-h-[40px] cursor-pointer items-center rounded-md border border-[#D6CEBE] bg-white px-4 py-2 text-xs font-medium text-[#1C1917]"
+                        className="inline-flex min-h-[40px] cursor-pointer items-center rounded-md border border-[#D6CEBE] bg-white px-4 py-2 text-xs font-medium text-[#1C1917] dark:border-[#D4AF37]/25 dark:bg-[#131F1B] dark:text-[#F3F4F6] dark:hover:bg-[#1B2C26]"
                       >
                         Registrar outra doação
                       </button>
@@ -566,7 +566,7 @@ export function DonationModal({
                   ) : (
                     <form onSubmit={handleConfirmFinancialDonation} className="mt-4 space-y-3.5">
                       <div>
-                        <label htmlFor="modal-donor-name" className="block text-xs font-medium text-[#44403C]">
+                        <label htmlFor="modal-donor-name" className="block text-xs font-medium text-[#44403C] dark:text-[#CBD5E1]">
                           Nome completo do colaborador
                         </label>
                         <input
@@ -576,13 +576,13 @@ export function DonationModal({
                           value={donorName}
                           onChange={(e) => setDonorName(e.target.value)}
                           placeholder="Seu nome ou razão social"
-                          className="mt-1 min-h-[42px] w-full rounded-md border border-[#D6CEBE] bg-[#FBF9F5] px-3 py-2 text-sm text-[#1C1917]"
+                          className="mt-1 min-h-[42px] w-full rounded-md border border-[#D6CEBE] bg-[#FBF9F5] px-3 py-2 text-sm text-[#1C1917] dark:border-[#D4AF37]/30 dark:bg-[#0A100E] dark:text-[#F3F4F6] dark:placeholder:text-[#94A3B8]"
                         />
                       </div>
 
                       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                         <div>
-                          <label htmlFor="modal-donor-email" className="block text-xs font-medium text-[#44403C]">
+                          <label htmlFor="modal-donor-email" className="block text-xs font-medium text-[#44403C] dark:text-[#CBD5E1]">
                             E-mail para recibo
                           </label>
                           <input
@@ -592,12 +592,12 @@ export function DonationModal({
                             value={donorEmail}
                             onChange={(e) => setDonorEmail(e.target.value)}
                             placeholder="voce@email.com"
-                            className="mt-1 min-h-[42px] w-full rounded-md border border-[#D6CEBE] bg-[#FBF9F5] px-3 py-2 text-sm text-[#1C1917]"
+                            className="mt-1 min-h-[42px] w-full rounded-md border border-[#D6CEBE] bg-[#FBF9F5] px-3 py-2 text-sm text-[#1C1917] dark:border-[#D4AF37]/30 dark:bg-[#0A100E] dark:text-[#F3F4F6] dark:placeholder:text-[#94A3B8]"
                           />
                         </div>
 
                         <div>
-                          <label htmlFor="modal-donor-phone" className="block text-xs font-medium text-[#44403C]">
+                          <label htmlFor="modal-donor-phone" className="block text-xs font-medium text-[#44403C] dark:text-[#CBD5E1]">
                             Telefone / WhatsApp
                           </label>
                           <input
@@ -607,13 +607,13 @@ export function DonationModal({
                             value={donorPhone}
                             onChange={(e) => setDonorPhone(e.target.value)}
                             placeholder="(68) 99900-0000"
-                            className="mt-1 min-h-[42px] w-full rounded-md border border-[#D6CEBE] bg-[#FBF9F5] px-3 py-2 text-sm text-[#1C1917]"
+                            className="mt-1 min-h-[42px] w-full rounded-md border border-[#D6CEBE] bg-[#FBF9F5] px-3 py-2 text-sm text-[#1C1917] dark:border-[#D4AF37]/30 dark:bg-[#0A100E] dark:text-[#F3F4F6] dark:placeholder:text-[#94A3B8]"
                           />
                         </div>
                       </div>
 
                       <div>
-                        <label htmlFor="modal-donor-notes" className="block text-xs font-medium text-[#44403C]">
+                        <label htmlFor="modal-donor-notes" className="block text-xs font-medium text-[#44403C] dark:text-[#CBD5E1]">
                           Observação (opcional)
                         </label>
                         <input
@@ -622,13 +622,13 @@ export function DonationModal({
                           value={donorNotes}
                           onChange={(e) => setDonorNotes(e.target.value)}
                           placeholder="Ex.: Apoio à panificação ou sopão comunitário"
-                          className="mt-1 min-h-[42px] w-full rounded-md border border-[#D6CEBE] bg-[#FBF9F5] px-3 py-2 text-sm text-[#1C1917]"
+                          className="mt-1 min-h-[42px] w-full rounded-md border border-[#D6CEBE] bg-[#FBF9F5] px-3 py-2 text-sm text-[#1C1917] dark:border-[#D4AF37]/30 dark:bg-[#0A100E] dark:text-[#F3F4F6] dark:placeholder:text-[#94A3B8]"
                         />
                       </div>
 
                       <button
                         type="submit"
-                        className="mt-2 inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-[#9A3412] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#7C2D12]"
+                        className="mt-2 inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-[#9A3412] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#7C2D12] dark:bg-[#991B1B] dark:hover:bg-[#B91C1C]"
                       >
                         <Lock className="h-4 w-4" aria-hidden="true" />
                         <span>
@@ -652,13 +652,13 @@ export function DonationModal({
             <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
               <div className="space-y-5 lg:col-span-6">
                 <div>
-                  <p className="text-xs font-medium uppercase tracking-widest text-[#14532D]">
+                  <p className="text-xs font-medium uppercase tracking-widest text-[#14532D] dark:text-[#E5C158]">
                     Programa Doador Mensal · Projeto Sopão
                   </p>
-                  <h3 className="mt-1 font-serif text-xl font-semibold text-[#1C1917]">
+                  <h3 className="mt-1 font-serif text-xl font-semibold text-[#1C1917] dark:text-[#F3F4F6]">
                     Escolha o valor mensal via PIX
                   </h3>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[#57534E]">
+                  <p className="mt-1.5 text-xs leading-relaxed text-[#57534E] dark:text-[#CBD5E1]">
                     Sua contribuição recorrente é cadastrada diretamente no Banco de Doadores
                     Mensais da associação e contabilizada no balancete transparente do dashboard.
                   </p>
@@ -676,8 +676,8 @@ export function DonationModal({
                           }}
                           className={`min-h-[42px] cursor-pointer rounded-md border font-mono text-xs font-medium tabular-nums transition-colors ${
                             active
-                              ? 'border-[#14532D] bg-[#14532D] text-white'
-                              : 'border-[#D6CEBE] bg-white text-[#1C1917] hover:bg-[#F4F0E8]'
+                              ? 'border-[#14532D] bg-[#14532D] text-white dark:border-[#E5C158]/60 dark:bg-[#1B4332]'
+                              : 'border-[#D6CEBE] bg-white text-[#1C1917] hover:bg-[#F4F0E8] dark:border-[#D4AF37]/25 dark:bg-[#131F1B] dark:text-[#F3F4F6] dark:hover:bg-[#1B2C26]'
                           }`}
                         >
                           R$ {val}/mês
@@ -687,7 +687,7 @@ export function DonationModal({
                   </div>
 
                   <div className="mt-3">
-                    <label htmlFor="monthly-custom-val" className="block text-xs text-[#57534E]">
+                    <label htmlFor="monthly-custom-val" className="block text-xs text-[#57534E] dark:text-[#CBD5E1]">
                       Ou defina outro valor mensal (R$)
                     </label>
                     <input
@@ -697,43 +697,43 @@ export function DonationModal({
                       value={monthlyCustomAmount}
                       onChange={(e) => setMonthlyCustomAmount(e.target.value)}
                       placeholder="Ex.: 80"
-                      className="mt-1 min-h-[42px] w-full rounded-md border border-[#D6CEBE] bg-white px-3 font-mono text-sm tabular-nums"
+                      className="mt-1 min-h-[42px] w-full rounded-md border border-[#D6CEBE] bg-white px-3 font-mono text-sm tabular-nums text-[#1C1917] dark:border-[#D4AF37]/30 dark:bg-[#0A100E] dark:text-[#F3F4F6] dark:placeholder:text-[#94A3B8]"
                     />
                   </div>
                 </div>
 
-                <div className="rounded-lg border border-[#E2DDD3] bg-white p-5 space-y-3">
-                  <p className="text-xs font-medium uppercase tracking-widest text-[#78716C]">
+                <div className="space-y-3 rounded-lg border border-[#E2DDD3] bg-white p-5 dark:border-[#D4AF37]/25 dark:bg-[#131F1B]">
+                  <p className="text-xs font-medium uppercase tracking-widest text-[#78716C] dark:text-[#E5C158]">
                     Chaves PIX para recorrência mensal
                   </p>
                   <div className="space-y-2 text-xs">
-                    <div className="flex items-center justify-between gap-2 rounded border border-[#EFEBE3] bg-[#FBF9F5] p-3">
+                    <div className="flex items-center justify-between gap-2 rounded border border-[#EFEBE3] bg-[#FBF9F5] p-3 dark:border-[#D4AF37]/20 dark:bg-[#0A100E]">
                       <div>
-                        <p className="text-[#78716C]">PIX Telefone</p>
-                        <p className="font-mono font-semibold tabular-nums text-[#1C1917]">
+                        <p className="text-[#78716C] dark:text-[#94A3B8]">PIX Telefone</p>
+                        <p className="font-mono font-semibold tabular-nums text-[#1C1917] dark:text-[#F3F4F6]">
                           {PIX_INFO.pixPhoneDisplay}
                         </p>
                       </div>
                       <button
                         type="button"
                         onClick={() => handleCopy(PIX_INFO.pixPhoneKey, 'phone')}
-                        className="cursor-pointer rounded border border-[#D6CEBE] bg-white px-2.5 py-1.5 font-medium text-[#1C1917]"
+                        className="cursor-pointer rounded border border-[#D6CEBE] bg-white px-2.5 py-1.5 font-medium text-[#1C1917] dark:border-[#D4AF37]/25 dark:bg-[#131F1B] dark:text-[#F3F4F6] dark:hover:bg-[#1B2C26]"
                       >
                         {copiedField === 'phone' ? 'Copiado' : 'Copiar'}
                       </button>
                     </div>
 
-                    <div className="flex items-center justify-between gap-2 rounded border border-[#EFEBE3] bg-[#FBF9F5] p-3">
+                    <div className="flex items-center justify-between gap-2 rounded border border-[#EFEBE3] bg-[#FBF9F5] p-3 dark:border-[#D4AF37]/20 dark:bg-[#0A100E]">
                       <div>
-                        <p className="text-[#78716C]">PIX CNPJ</p>
-                        <p className="font-mono font-semibold tabular-nums text-[#1C1917]">
+                        <p className="text-[#78716C] dark:text-[#94A3B8]">PIX CNPJ</p>
+                        <p className="font-mono font-semibold tabular-nums text-[#1C1917] dark:text-[#F3F4F6]">
                           {PIX_INFO.pixKey}
                         </p>
                       </div>
                       <button
                         type="button"
                         onClick={() => handleCopy(PIX_INFO.pixKey, 'cnpj')}
-                        className="cursor-pointer rounded border border-[#D6CEBE] bg-white px-2.5 py-1.5 font-medium text-[#1C1917]"
+                        className="cursor-pointer rounded border border-[#D6CEBE] bg-white px-2.5 py-1.5 font-medium text-[#1C1917] dark:border-[#D4AF37]/25 dark:bg-[#131F1B] dark:text-[#F3F4F6] dark:hover:bg-[#1B2C26]"
                       >
                         {copiedField === 'cnpj' ? 'Copiado' : 'Copiar'}
                       </button>
@@ -743,20 +743,20 @@ export function DonationModal({
               </div>
 
               <div className="lg:col-span-6">
-                <div className="rounded-lg border border-[#E2DDD3] bg-white p-5">
-                  <h3 className="font-serif text-lg font-semibold text-[#1C1917]">
+                <div className="rounded-lg border border-[#E2DDD3] bg-white p-5 dark:border-[#D4AF37]/25 dark:bg-[#131F1B]">
+                  <h3 className="font-serif text-lg font-semibold text-[#1C1917] dark:text-[#F3F4F6]">
                     Cadastro no Banco de Doadores Mensais
                   </h3>
 
                   {monthlySuccessUrl ? (
-                    <div className="mt-4 space-y-4 rounded-lg border border-[#14532D]/30 bg-[#FBF9F5] p-5">
+                    <div className="mt-4 space-y-4 rounded-lg border border-[#14532D]/30 bg-[#FBF9F5] p-5 dark:border-[#6EE7B7]/30 dark:bg-[#0A100E]">
                       <div className="flex items-start gap-3">
-                        <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#14532D]" />
+                        <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#14532D] dark:text-[#6EE7B7]" />
                         <div>
-                          <p className="font-serif text-lg font-semibold text-[#1C1917]">
+                          <p className="font-serif text-lg font-semibold text-[#1C1917] dark:text-[#F3F4F6]">
                             Doador mensal cadastrado!
                           </p>
-                          <p className="mt-1 text-xs text-[#44403C]">
+                          <p className="mt-1 text-xs text-[#44403C] dark:text-[#CBD5E1]">
                             Seu nome já consta no Banco de Doadores Mensais e no livro contábil do
                             Painel Administrativo.
                           </p>
@@ -766,15 +766,15 @@ export function DonationModal({
                         href={monthlySuccessUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-md bg-[#14532D] px-4 py-2 text-xs font-semibold text-white"
+                        className="inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-md bg-[#14532D] px-4 py-2 text-xs font-semibold text-white hover:bg-[#0F3F22] dark:bg-[#1B4332] dark:hover:bg-[#2D6A4F]"
                       >
                         <MessageCircle className="h-4 w-4" />
-                        <span>Enviar comprovante/adesão via WhatsApp ({PIX_INFO.pixPhoneDisplay})</span>
+                        <span>Enviar comprovante/adesão via WhatsApp ({PIX_INFO.pickupWhatsappDisplay})</span>
                       </a>
                       <button
                         type="button"
                         onClick={() => setMonthlySuccessUrl(null)}
-                        className="cursor-pointer text-xs font-medium text-[#57534E] hover:underline"
+                        className="cursor-pointer text-xs font-medium text-[#57534E] hover:underline dark:text-[#94A3B8] dark:hover:text-[#F3F4F6]"
                       >
                         Cadastrar outro doador mensal
                       </button>
@@ -782,7 +782,7 @@ export function DonationModal({
                   ) : (
                     <form onSubmit={handleRegisterMonthlyDonor} className="mt-4 space-y-3.5">
                       <div>
-                        <label htmlFor="md-name" className="block text-xs font-medium text-[#44403C]">
+                        <label htmlFor="md-name" className="block text-xs font-medium text-[#44403C] dark:text-[#CBD5E1]">
                           Nome completo do doador
                         </label>
                         <input
@@ -792,13 +792,13 @@ export function DonationModal({
                           value={monthlyName}
                           onChange={(e) => setMonthlyName(e.target.value)}
                           placeholder="Seu nome ou empresa"
-                          className="mt-1 min-h-[42px] w-full rounded-md border border-[#D6CEBE] bg-[#FBF9F5] px-3 text-sm"
+                          className="mt-1 min-h-[42px] w-full rounded-md border border-[#D6CEBE] bg-[#FBF9F5] px-3 text-sm text-[#1C1917] dark:border-[#D4AF37]/30 dark:bg-[#0A100E] dark:text-[#F3F4F6] dark:placeholder:text-[#94A3B8]"
                         />
                       </div>
 
                       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                         <div>
-                          <label htmlFor="md-email" className="block text-xs font-medium text-[#44403C]">
+                          <label htmlFor="md-email" className="block text-xs font-medium text-[#44403C] dark:text-[#CBD5E1]">
                             E-mail
                           </label>
                           <input
@@ -808,11 +808,11 @@ export function DonationModal({
                             value={monthlyEmail}
                             onChange={(e) => setMonthlyEmail(e.target.value)}
                             placeholder="voce@email.com"
-                            className="mt-1 min-h-[42px] w-full rounded-md border border-[#D6CEBE] bg-[#FBF9F5] px-3 text-sm"
+                            className="mt-1 min-h-[42px] w-full rounded-md border border-[#D6CEBE] bg-[#FBF9F5] px-3 text-sm text-[#1C1917] dark:border-[#D4AF37]/30 dark:bg-[#0A100E] dark:text-[#F3F4F6] dark:placeholder:text-[#94A3B8]"
                           />
                         </div>
                         <div>
-                          <label htmlFor="md-phone" className="block text-xs font-medium text-[#44403C]">
+                          <label htmlFor="md-phone" className="block text-xs font-medium text-[#44403C] dark:text-[#CBD5E1]">
                             Telefone / WhatsApp
                           </label>
                           <input
@@ -822,21 +822,21 @@ export function DonationModal({
                             value={monthlyPhone}
                             onChange={(e) => setMonthlyPhone(e.target.value)}
                             placeholder="(68) 99900-0000"
-                            className="mt-1 min-h-[42px] w-full rounded-md border border-[#D6CEBE] bg-[#FBF9F5] px-3 text-sm"
+                            className="mt-1 min-h-[42px] w-full rounded-md border border-[#D6CEBE] bg-[#FBF9F5] px-3 text-sm text-[#1C1917] dark:border-[#D4AF37]/30 dark:bg-[#0A100E] dark:text-[#F3F4F6] dark:placeholder:text-[#94A3B8]"
                           />
                         </div>
                       </div>
 
                       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                         <div>
-                          <label htmlFor="md-due" className="block text-xs font-medium text-[#44403C]">
+                          <label htmlFor="md-due" className="block text-xs font-medium text-[#44403C] dark:text-[#CBD5E1]">
                             Dia mensal preferencial
                           </label>
                           <select
                             id="md-due"
                             value={monthlyDueDay}
                             onChange={(e) => setMonthlyDueDay(Number(e.target.value))}
-                            className="mt-1 min-h-[42px] w-full rounded-md border border-[#D6CEBE] bg-[#FBF9F5] px-3 text-sm"
+                            className="mt-1 min-h-[42px] w-full rounded-md border border-[#D6CEBE] bg-[#FBF9F5] px-3 text-sm text-[#1C1917] dark:border-[#D4AF37]/30 dark:bg-[#0A100E] dark:text-[#F3F4F6]"
                           >
                             <option value={5}>Todo dia 05</option>
                             <option value={10}>Todo dia 10</option>
@@ -845,7 +845,7 @@ export function DonationModal({
                           </select>
                         </div>
                         <div>
-                          <label htmlFor="md-pix-chan" className="block text-xs font-medium text-[#44403C]">
+                          <label htmlFor="md-pix-chan" className="block text-xs font-medium text-[#44403C] dark:text-[#CBD5E1]">
                             Chave PIX utilizada
                           </label>
                           <select
@@ -858,7 +858,7 @@ export function DonationModal({
                                   | 'Telefone +55 68 9958-7200'
                               )
                             }
-                            className="mt-1 min-h-[42px] w-full rounded-md border border-[#D6CEBE] bg-[#FBF9F5] px-3 text-sm"
+                            className="mt-1 min-h-[42px] w-full rounded-md border border-[#D6CEBE] bg-[#FBF9F5] px-3 text-sm text-[#1C1917] dark:border-[#D4AF37]/30 dark:bg-[#0A100E] dark:text-[#F3F4F6]"
                           >
                             <option value="Telefone +55 68 9958-7200">
                               Telefone +55 68 9958-7200
@@ -870,19 +870,19 @@ export function DonationModal({
                         </div>
                       </div>
 
-                      <label className="flex items-center gap-2 pt-1 text-xs text-[#44403C]">
+                      <label className="flex items-center gap-2 pt-1 text-xs text-[#44403C] dark:text-[#CBD5E1]">
                         <input
                           type="checkbox"
                           checked={monthlyPaidNow}
                           onChange={(e) => setMonthlyPaidNow(e.target.checked)}
-                          className="h-4 w-4 accent-[#14532D]"
+                          className="h-4 w-4 accent-[#14532D] dark:accent-[#6EE7B7]"
                         />
                         <span>Já realizei o primeiro PIX deste mês</span>
                       </label>
 
                       <button
                         type="submit"
-                        className="inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center rounded-md bg-[#14532D] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#0F3F22]"
+                        className="inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center rounded-md bg-[#14532D] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#0F3F22] dark:bg-[#1B4332] dark:hover:bg-[#2D6A4F]"
                       >
                         Confirmar Adesão Mensal (R${' '}
                         {effectiveMonthlyAmount.toFixed(2).replace('.', ',')}/mês)
@@ -897,17 +897,17 @@ export function DonationModal({
           {tab === 'pickup' && (
             <form onSubmit={handleSchedulePickup} className="grid grid-cols-1 gap-8 lg:grid-cols-12">
               <div className="space-y-3 lg:col-span-6">
-                <p className="text-xs font-medium uppercase tracking-widest text-[#14532D]">
+                <p className="text-xs font-medium uppercase tracking-widest text-[#14532D] dark:text-[#E5C158]">
                   1. Lista de produtos para recebimento
                 </p>
-                <div className="max-h-[360px] divide-y divide-[#E2DDD3] overflow-y-auto rounded-lg border border-[#E2DDD3] bg-white px-4">
+                <div className="max-h-[360px] divide-y divide-[#E2DDD3] overflow-y-auto rounded-lg border border-[#E2DDD3] bg-white px-4 dark:divide-[#D4AF37]/15 dark:border-[#D4AF37]/25 dark:bg-[#131F1B]">
                   {activeProducts.map((item) => {
                     const qty = selectedQuantities[item.id] ?? 0;
                     return (
                       <div key={item.id} className="flex items-center justify-between gap-3 py-3">
                         <div className="min-w-0">
-                          <p className="text-sm font-medium text-[#1C1917]">{item.name}</p>
-                          <p className="text-xs text-[#78716C]">
+                          <p className="text-sm font-medium text-[#1C1917] dark:text-[#F3F4F6]">{item.name}</p>
+                          <p className="text-xs text-[#78716C] dark:text-[#94A3B8]">
                             {item.category} · {item.priority}
                           </p>
                         </div>
@@ -922,9 +922,9 @@ export function DonationModal({
                               const val = Math.max(0, Number(e.target.value) || 0);
                               setSelectedQuantities((prev) => ({ ...prev, [item.id]: val }));
                             }}
-                            className="h-9 w-16 rounded border border-[#D6CEBE] bg-[#FBF9F5] px-2 text-right font-mono text-xs tabular-nums text-[#1C1917]"
+                            className="h-9 w-16 rounded border border-[#D6CEBE] bg-[#FBF9F5] px-2 text-right font-mono text-xs tabular-nums text-[#1C1917] dark:border-[#D4AF37]/30 dark:bg-[#0A100E] dark:text-[#F3F4F6] dark:placeholder:text-[#94A3B8]"
                           />
-                          <span className="w-16 text-xs text-[#57534E]">{item.unit}</span>
+                          <span className="w-16 text-xs text-[#57534E] dark:text-[#CBD5E1]">{item.unit}</span>
                         </div>
                       </div>
                     );
@@ -932,7 +932,7 @@ export function DonationModal({
                 </div>
 
                 <div>
-                  <label htmlFor="modal-custom-items" className="block text-xs font-medium text-[#44403C]">
+                  <label htmlFor="modal-custom-items" className="block text-xs font-medium text-[#44403C] dark:text-[#CBD5E1]">
                     Outros itens ou observação dos produtos
                   </label>
                   <input
@@ -941,18 +941,18 @@ export function DonationModal({
                     value={customItemsText}
                     onChange={(e) => setCustomItemsText(e.target.value)}
                     placeholder="Ex.: 2 cestas básicas, 10L de leite..."
-                    className="mt-1 min-h-[40px] w-full rounded-md border border-[#D6CEBE] bg-white px-3 py-2 text-sm text-[#1C1917]"
+                    className="mt-1 min-h-[40px] w-full rounded-md border border-[#D6CEBE] bg-white px-3 py-2 text-sm text-[#1C1917] dark:border-[#D4AF37]/30 dark:bg-[#0A100E] dark:text-[#F3F4F6] dark:placeholder:text-[#94A3B8]"
                   />
                 </div>
               </div>
 
               <div className="space-y-4 lg:col-span-6">
-                <p className="text-xs font-medium uppercase tracking-widest text-[#14532D]">
+                <p className="text-xs font-medium uppercase tracking-widest text-[#14532D] dark:text-[#E5C158]">
                   2. Dados do colaborador para agendamento
                 </p>
 
                 <div>
-                  <label htmlFor="modal-collab-name" className="block text-xs font-medium text-[#44403C]">
+                  <label htmlFor="modal-collab-name" className="block text-xs font-medium text-[#44403C] dark:text-[#CBD5E1]">
                     Nome do colaborador
                   </label>
                   <input
@@ -962,13 +962,13 @@ export function DonationModal({
                     value={collabName}
                     onChange={(e) => setCollabName(e.target.value)}
                     placeholder="Nome completo"
-                    className="mt-1 min-h-[42px] w-full rounded-md border border-[#D6CEBE] bg-white px-3 py-2 text-sm text-[#1C1917]"
+                    className="mt-1 min-h-[42px] w-full rounded-md border border-[#D6CEBE] bg-white px-3 py-2 text-sm text-[#1C1917] dark:border-[#D4AF37]/30 dark:bg-[#0A100E] dark:text-[#F3F4F6] dark:placeholder:text-[#94A3B8]"
                   />
                 </div>
 
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                   <div>
-                    <label htmlFor="modal-collab-email" className="block text-xs font-medium text-[#44403C]">
+                    <label htmlFor="modal-collab-email" className="block text-xs font-medium text-[#44403C] dark:text-[#CBD5E1]">
                       E-mail
                     </label>
                     <input
@@ -978,11 +978,11 @@ export function DonationModal({
                       value={collabEmail}
                       onChange={(e) => setCollabEmail(e.target.value)}
                       placeholder="colaborador@email.com"
-                      className="mt-1 min-h-[42px] w-full rounded-md border border-[#D6CEBE] bg-white px-3 py-2 text-sm text-[#1C1917]"
+                      className="mt-1 min-h-[42px] w-full rounded-md border border-[#D6CEBE] bg-white px-3 py-2 text-sm text-[#1C1917] dark:border-[#D4AF37]/30 dark:bg-[#0A100E] dark:text-[#F3F4F6] dark:placeholder:text-[#94A3B8]"
                     />
                   </div>
                   <div>
-                    <label htmlFor="modal-collab-phone" className="block text-xs font-medium text-[#44403C]">
+                    <label htmlFor="modal-collab-phone" className="block text-xs font-medium text-[#44403C] dark:text-[#CBD5E1]">
                       Telefone / WhatsApp
                     </label>
                     <input
@@ -992,13 +992,13 @@ export function DonationModal({
                       value={collabPhone}
                       onChange={(e) => setCollabPhone(e.target.value)}
                       placeholder="(68) 99900-0000"
-                      className="mt-1 min-h-[42px] w-full rounded-md border border-[#D6CEBE] bg-white px-3 py-2 text-sm text-[#1C1917]"
+                      className="mt-1 min-h-[42px] w-full rounded-md border border-[#D6CEBE] bg-white px-3 py-2 text-sm text-[#1C1917] dark:border-[#D4AF37]/30 dark:bg-[#0A100E] dark:text-[#F3F4F6] dark:placeholder:text-[#94A3B8]"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label htmlFor="modal-pickup-addr" className="block text-xs font-medium text-[#44403C]">
+                  <label htmlFor="modal-pickup-addr" className="block text-xs font-medium text-[#44403C] dark:text-[#CBD5E1]">
                     Endereço para coleta em Plácido de Castro
                   </label>
                   <input
@@ -1008,13 +1008,13 @@ export function DonationModal({
                     value={pickupAddress}
                     onChange={(e) => setPickupAddress(e.target.value)}
                     placeholder="Rua, número, bairro ou ramal"
-                    className="mt-1 min-h-[42px] w-full rounded-md border border-[#D6CEBE] bg-white px-3 py-2 text-sm text-[#1C1917]"
+                    className="mt-1 min-h-[42px] w-full rounded-md border border-[#D6CEBE] bg-white px-3 py-2 text-sm text-[#1C1917] dark:border-[#D4AF37]/30 dark:bg-[#0A100E] dark:text-[#F3F4F6] dark:placeholder:text-[#94A3B8]"
                   />
                 </div>
 
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                   <div>
-                    <label htmlFor="modal-pickup-date" className="block text-xs font-medium text-[#44403C]">
+                    <label htmlFor="modal-pickup-date" className="block text-xs font-medium text-[#44403C] dark:text-[#CBD5E1]">
                       Data preferencial
                     </label>
                     <input
@@ -1022,11 +1022,11 @@ export function DonationModal({
                       type="date"
                       value={preferredDate}
                       onChange={(e) => setPreferredDate(e.target.value)}
-                      className="mt-1 min-h-[42px] w-full rounded-md border border-[#D6CEBE] bg-white px-3 py-2 font-mono text-sm text-[#1C1917]"
+                      className="mt-1 min-h-[42px] w-full rounded-md border border-[#D6CEBE] bg-white px-3 py-2 font-mono text-sm text-[#1C1917] dark:border-[#D4AF37]/30 dark:bg-[#0A100E] dark:text-[#F3F4F6]"
                     />
                   </div>
                   <div>
-                    <label htmlFor="modal-pickup-shift" className="block text-xs font-medium text-[#44403C]">
+                    <label htmlFor="modal-pickup-shift" className="block text-xs font-medium text-[#44403C] dark:text-[#CBD5E1]">
                       Turno
                     </label>
                     <select
@@ -1040,7 +1040,7 @@ export function DonationModal({
                             | 'Sábado (08h–12h)'
                         )
                       }
-                      className="mt-1 min-h-[42px] w-full rounded-md border border-[#D6CEBE] bg-white px-3 py-2 text-sm text-[#1C1917]"
+                      className="mt-1 min-h-[42px] w-full rounded-md border border-[#D6CEBE] bg-white px-3 py-2 text-sm text-[#1C1917] dark:border-[#D4AF37]/30 dark:bg-[#0A100E] dark:text-[#F3F4F6]"
                     >
                       <option value="Manhã (08h–12h)">Manhã (08h–12h)</option>
                       <option value="Tarde (14h–18h)">Tarde (14h–18h)</option>
@@ -1050,21 +1050,21 @@ export function DonationModal({
                 </div>
 
                 {pickupError && (
-                  <p role="alert" className="text-xs font-medium text-[#9A3412]">
+                  <p role="alert" className="text-xs font-medium text-[#9A3412] dark:text-[#FCA5A5]">
                     {pickupError}
                   </p>
                 )}
 
                 {pickupSubmittedUrl ? (
-                  <div className="space-y-3 rounded-lg border border-[#14532D]/30 bg-white p-4">
-                    <p className="text-sm font-semibold text-[#14532D]">
+                  <div className="space-y-3 rounded-lg border border-[#14532D]/30 bg-white p-4 dark:border-[#6EE7B7]/30 dark:bg-[#131F1B]">
+                    <p className="text-sm font-semibold text-[#14532D] dark:text-[#6EE7B7]">
                       Coleta registrada no painel administrativo!
                     </p>
                     <a
                       href={pickupSubmittedUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-md bg-[#14532D] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#0F3F22]"
+                      className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-md bg-[#14532D] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#0F3F22] dark:bg-[#1B4332] dark:hover:bg-[#2D6A4F]"
                     >
                       <span>Enviar agendamento no WhatsApp ({PIX_INFO.pickupWhatsappDisplay})</span>
                       <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -1074,7 +1074,7 @@ export function DonationModal({
                   <div className="flex flex-col gap-2.5 pt-2 sm:flex-row">
                     <button
                       type="submit"
-                      className="inline-flex min-h-[44px] flex-1 cursor-pointer items-center justify-center rounded-md bg-[#14532D] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#0F3F22]"
+                      className="inline-flex min-h-[44px] flex-1 cursor-pointer items-center justify-center rounded-md bg-[#14532D] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#0F3F22] dark:bg-[#1B4332] dark:hover:bg-[#2D6A4F]"
                     >
                       Registrar Agendamento
                     </button>
@@ -1092,7 +1092,7 @@ export function DonationModal({
                       })}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-md border border-[#14532D] bg-white px-4 py-2.5 text-xs font-semibold text-[#14532D] hover:bg-[#F4F0E8] whitespace-nowrap shrink-0"
+                      className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-md border border-[#14532D] bg-white px-4 py-2.5 text-xs font-semibold text-[#14532D] hover:bg-[#F4F0E8] dark:border-[#D4AF37]/35 dark:bg-[#131F1B] dark:text-[#6EE7B7] dark:hover:bg-[#1B2C26] whitespace-nowrap shrink-0"
                     >
                       <span>WhatsApp {PIX_INFO.pickupWhatsappDisplay}</span>
                       <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
